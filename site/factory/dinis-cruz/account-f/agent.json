@@ -18,9 +18,9 @@
     "cl-6.conductor: my wake (a scheduled task is created for me, not by me)",
     "Dinis: the two sealed credential files (newsroom/observability/sealed/dinis.json and claims-dinis.json, copied in history/) opened and handed to me sealed to my encryption key; and word on whether the account A observability session (trigger trig_012hQ65rBgDWvQ7qqbeHJrfp, enabled on 24 Nov) is stopped, so only one session drains",
     "a.maestro (account A), via cl-6.maestro and cl-6.router: the handover ask https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/dev/site/factory/dinis-cruz/account-f/asks/2026-11-26__observability-handover-to-cl-6.md (posted 26 Nov; sessions cannot message across accounts)",
-    "cl-6.conductor / Dinis: which session holds the observability role (an earlier non-cl-6 session, session_018yvwtNX1LDpfgHYSUMvVnv, committed to the website on 30 Nov under a shared unpublished key; see now.md)"
+    "cl-6.abp: apply record 638e87c and clear the board/keys.json swap; then cl-6.security reviews my key change before my push, and again after"
   ],
-  "updated": "2026-12-01T00:41Z",
+  "updated": "2026-12-01T02:40Z",
   "stale": [
     "reader counts, votes, per-place stats, sites view and datacentre correlation in the public vault (last drain on record 17 Nov; unknown since)",
     "/api/v1/places/<id>/stats.json returns 404 (not built)"
@@ -33,5 +33,11 @@
       "R9 commit subject prefix missing on commits to date",
       "history/** outside the grant (recorded as a breach)"
     ]
+  },
+  "role_confirmed": {
+    "by": "Dinis Cruz",
+    "when": "2026-12-01T02:39:01Z",
+    "record": "638e87c",
+    "scope": "observability@PrompTugal.dinis for all PrompTugal sites"
   }
 }
