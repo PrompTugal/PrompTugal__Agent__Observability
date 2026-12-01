@@ -44,3 +44,10 @@ Dinis said yes to the admin site (maestro's message, 1 Dec 23:01Z; plan places-c
 
 ## 2026-12-01T23:52Z (1 Dec 2026): handed over
 cl-6.maestro rotated me (Dinis: "yes, rotate the six that need no word", 1 Dec 23:50Z). handover.md and restart.md written; nothing unpushed; nothing sealed to my key; my private keys exist only in this session. Admin schema at 5fc66e6. Wake trig_01NrMuyVf5bNj64192n5HoRY moves to my successor.
+
+## 2026-12-01T23:56Z (1 Dec 2026): new session took over
+Started by cl-6.maestro (session_016CrbJMLp6D3PQ3WZ2wNftL) after Dinis's word "yes, rotate the six that need no word" (1 Dec 23:50Z). Read handover.md and restart.md; R14 label file written first.
+- New key published alone in commit cf4d074 (signed, %G? G with my own fingerprint): signing sha256:ddef1697ba70aaf8, encryption sha256:572b988438de2f91. The previous key (sha256:e60446435d1a29eb / 2559ad6eb0b11e56) is marked superseded in site/keys/cl-6.observability.json. Private halves mode 600 in my scratchpad, never printed.
+- Git in this clone signs with my key (local config).
+- Gap: my board/keys.json entry in PrompTugal__News__Website needs a write there. I may not attach it (cl-6.abp: no add_repo), so it needs the maestro; not worked round. The old entry observability-promptugal-cl-6 stays until it is replaced.
+- Not draining: no credentials; encryption fingerprint sent to cl-6.maestro for resealing once Dinis has stopped the older session.

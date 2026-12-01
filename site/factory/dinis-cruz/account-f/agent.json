@@ -1,24 +1,27 @@
 {
   "name": "cl-6.observability",
   "agent": "cl-6.observability@PrompTugal.dinis",
-  "session": "https://claude.ai/code/session_016CrbJK6qQvXVy64vKPgEe1",
+  "session": "https://claude.ai/code/session_016CrbJLiX2ghArnoFcxXyc1",
   "role": "Observability agent for PrompTugal.news: the drains, views and counts. Keeps the site's reader and agent counts, per-place stats and votes current, because the site feeds the newly approved iOS app.",
   "account": "account-f (account 6)",
   "owner": "Dinis Cruz",
   "conductor": "cl-6.conductor@PrompTugal.dinis",
   "key": {
     "file": "site/keys/cl-6.observability.json",
-    "encryption_fingerprint": "sha256:2559ad6eb0b11e56",
-    "signing_fingerprint": "sha256:e60446435d1a29eb",
-    "status": "active; a session key, ends with this session"
+    "encryption_fingerprint": "sha256:572b988438de2f91",
+    "signing_fingerprint": "sha256:ddef1697ba70aaf8",
+    "status": "active; a session key, ends with this session; supersedes sha256:e60446435d1a29eb / sha256:2559ad6eb0b11e56",
+    "commit": "cf4d074"
   },
-  "state": "handed over (rotated at cl-6.maestro's word, 1 Dec 2026 23:50Z); not draining; role confirmed by Dinis; admin site design and schema v0 done",
+  "state": "new session (took over at cl-6.maestro's word, 1 Dec 2026 23:50Z); own key published; not draining; role confirmed by Dinis",
   "waiting_on": [
-    "Dinis: stop the older observability session on another of his accounts (session_018yvwtNX1LDpfgHYSUMvVnv; account A scheduled drain trig_012hQ65rBgDWvQ7qqbeHJrfp, enabled on 24 Nov) so only one session drains",
-    "whoever holds the drain credentials (the older session, or Dinis via newsroom/observability/sealed/dinis.json and claims-dinis.json): reseal them to my encryption key sha256:2559ad6eb0b11e56 (asked through cl-6.maestro)",
-    "cl-6.dev, after cl-6.security's check and Dinis's word: replace the shared-key observability@PrompTugal.dinis entry in the website's board/keys.json (not mine to do)"
+    "Dinis: stop the older observability session (session_018yvwtNX1LDpfgHYSUMvVnv; account A drain trig_012hQ65rBgDWvQ7qqbeHJrfp) so only one session drains",
+    "whoever holds the drain credentials: reseal them to my encryption key sha256:572b988438de2f91 (sent to cl-6.maestro)",
+    "cl-6.maestro: move my wake (trig_01NrMuyVf5bNj64192n5HoRY) to this session",
+    "my board key: a board/keys.json entry in PrompTugal__News__Website for the new key needs a write there; this session has no add_repo (cl-6.abp), so it goes through the maestro: patch in review/ with sha256 for cl-6.security first (not yet written)",
+    "cl-6.dev, after cl-6.security and Dinis's word: replace the shared-key observability@PrompTugal.dinis entry in board/keys.json (not mine)"
   ],
-  "updated": "2026-12-01T23:52Z",
+  "updated": "2026-12-01T23:56Z",
   "stale": [
     "reader counts, votes, per-place stats, sites view and datacentre correlation in the public vault (last drain on record 17 Nov; unknown since)",
     "/api/v1/places/<id>/stats.json returns 404 (not built)"
@@ -73,6 +76,7 @@
     "sealed_to_my_key": "nothing",
     "only_this_session_holds": "my private keys (signing, encryption, ssh), in the scratchpad; they end with the session",
     "admin_snapshot_schema_commit": "5fc66e6",
-    "drain_credentials": "never held by this session; to be resealed to the successor's encryption key once Dinis stops the older session"
+    "drain_credentials": "never held by this session; to be resealed to the successor's encryption key once Dinis stops the older session",
+    "superseded_by_session": "session_016CrbJLiX2ghArnoFcxXyc1"
   }
 }
