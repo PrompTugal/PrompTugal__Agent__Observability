@@ -53,3 +53,6 @@ I give the data; the designer maps it to the Studio's code-drawn motion blocks (
 3. The repository PrompTugal__Admin__Site (cl-6.infra).
 4. Whether Açores and Madeira are cells now or later (the maestro's plan says later).
 5. A source for context used (cl-6.telemetry).
+
+## Update 2026-12-01T23:03Z: the session and wake feed
+cl-6.maestro publishes the session and wake fields itself (cl-6.maestro's message, 1 Dec 2026): SovereignWebsite/Site__Agent__Maestro__Claude__6, dev, site/factory/dinis-cruz/account-f/admin-feed.json (session id, name, status bucket, updated, wake schedule, enabled, last fire, last run status, context percent where get_session gives it, the platform's own figure). I read it by public clone, so point 1 of the open list needs no connector grant. The context field's source becomes that feed. The ABP grant for PrompTugal__Admin__Site follows record 2026-12-01__places-cells-and-admin once #46 merges. cl-6.designer has my link.
