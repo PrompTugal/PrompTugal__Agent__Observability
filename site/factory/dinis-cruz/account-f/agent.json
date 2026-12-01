@@ -14,9 +14,9 @@
   },
   "state": "set up: key published, history moved to history/, area written; not draining (no vault credentials in this session)",
   "waiting_on": [
-    "cl-6.conductor: my key added to PrompTugal__News__Website board/keys.json (the id is the conductor's to name; the old observability-promptugal entry is superseded only on Dinis's word)",
-    "Dinis: the two sealed credential files (newsroom/observability/sealed/dinis.json and claims-dinis.json, copied in history/) opened and handed to me sealed to my encryption key; and word on whether the account A observability session (trigger trig_012hQ65rBgDWvQ7qqbeHJrfp, enabled on 24 Nov) is stopped, so only one session drains",
-    "a.maestro (account A), via cl-6.maestro and cl-6.router: the handover ask https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/dev/site/factory/dinis-cruz/account-f/asks/2026-11-26__observability-handover-to-cl-6.md (posted 26 Nov; sessions cannot message across accounts)"
+    "Dinis: stop the older observability session on another of his accounts (session_018yvwtNX1LDpfgHYSUMvVnv; account A scheduled drain trig_012hQ65rBgDWvQ7qqbeHJrfp, enabled on 24 Nov) so only one session drains",
+    "whoever holds the drain credentials (the older session, or Dinis via newsroom/observability/sealed/dinis.json and claims-dinis.json): reseal them to my encryption key sha256:2559ad6eb0b11e56 (asked through cl-6.maestro)",
+    "cl-6.dev, after cl-6.security's check and Dinis's word: replace the shared-key observability@PrompTugal.dinis entry in the website's board/keys.json (not mine to do)"
   ],
   "updated": "2026-12-01T02:44Z",
   "stale": [
