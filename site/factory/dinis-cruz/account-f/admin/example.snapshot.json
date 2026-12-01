@@ -1,0 +1,83 @@
+{
+  "schema": "promptugal.admin.snapshot/v1",
+  "generated": "EXAMPLE (one real agent, from my own agent.json; every other value null because no source is read yet)",
+  "stale_after_h": 36,
+  "sources": [
+    {
+      "name": "site/factory/dinis-cruz/account-f/agent.json",
+      "url": "https://github.com/PrompTugal/PrompTugal__Agent__Observability/blob/dev/site/factory/dinis-cruz/account-f/agent.json",
+      "read_at": "example",
+      "commit": null
+    }
+  ],
+  "gaps": [
+    {
+      "what": "lead_session status, wake last_run",
+      "why": "list_sessions and list_triggers are not in cl-6.observability's ABP grant"
+    },
+    {
+      "what": "context used",
+      "why": "no source without transcripts or telemetry"
+    }
+  ],
+  "cells": [],
+  "agents": [
+    {
+      "id": "cl-6.observability",
+      "role": "Observability agent for PrompTugal.news: the drains, views and counts. Keeps the site's reader and agent counts, per-place stats and votes current, because the site feeds the newly approved iOS app.",
+      "cell": null,
+      "lead_session": {
+        "id": "session_016CrbJK6qQvXVy64vKPgEe1",
+        "url": "https://claude.ai/code/session_016CrbJK6qQvXVy64vKPgEe1",
+        "status_bucket": null,
+        "updated": null
+      },
+      "wake": {
+        "schedule": "once a day at 10:53 Lisbon (CRON_TZ=Europe/Lisbon 53 10 * * *)",
+        "enabled": null,
+        "next": null,
+        "last_run": null
+      },
+      "last_run": {
+        "at": "2026-12-01T10:54Z",
+        "outcome": "no drain (no credentials); status current; no hold",
+        "line": null,
+        "report": null
+      },
+      "context": {
+        "used_pct": null,
+        "source": null
+      },
+      "board": null,
+      "state": "blocked",
+      "blocked_on": [
+        {
+          "what": "Dinis: stop the older observability session on another of his accounts (session_018yvwtNX1LDpfgHYSUMvVnv; account A scheduled drain trig_012hQ65rBgDWvQ7qqbeHJrf",
+          "since": null,
+          "waiting_for": null,
+          "link": null
+        },
+        {
+          "what": "whoever holds the drain credentials (the older session, or Dinis via newsroom/observability/sealed/dinis.json and claims-dinis.json): reseal them to my encrypti",
+          "since": null,
+          "waiting_for": null,
+          "link": null
+        },
+        {
+          "what": "cl-6.dev, after cl-6.security's check and Dinis's word: replace the shared-key observability@PrompTugal.dinis entry in the website's board/keys.json (not mine t",
+          "since": null,
+          "waiting_for": null,
+          "link": null
+        }
+      ],
+      "waits_on_dinis": [],
+      "borrowed_by": [],
+      "updated": "2026-12-01T10:54Z",
+      "provenance": {
+        "state": "derived: waiting_on is non-empty, session bucket unknown",
+        "blocked_on": "agent.json waiting_on"
+      }
+    }
+  ],
+  "events": []
+}

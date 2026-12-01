@@ -18,7 +18,7 @@
     "whoever holds the drain credentials (the older session, or Dinis via newsroom/observability/sealed/dinis.json and claims-dinis.json): reseal them to my encryption key sha256:2559ad6eb0b11e56 (asked through cl-6.maestro)",
     "cl-6.dev, after cl-6.security's check and Dinis's word: replace the shared-key observability@PrompTugal.dinis entry in the website's board/keys.json (not mine to do)"
   ],
-  "updated": "2026-12-01T10:54Z",
+  "updated": "2026-12-01T23:02Z",
   "stale": [
     "reader counts, votes, per-place stats, sites view and datacentre correlation in the public vault (last drain on record 17 Nov; unknown since)",
     "/api/v1/places/<id>/stats.json returns 404 (not built)"
@@ -52,5 +52,15 @@
   "last_wake": {
     "at": "2026-12-01T10:54Z",
     "result": "no drain (no credentials); status current; no hold"
+  },
+  "admin_site": {
+    "state": "design and data model v0 written",
+    "path": "site/factory/dinis-cruz/account-f/admin/",
+    "needs": [
+      "cl-6.abp and Dinis: ABP grant for PrompTugal__Admin__Site and for list_sessions and list_triggers, or the maestro publishes those fields as a file",
+      "cl-6.infra: the repository PrompTugal__Admin__Site",
+      "cl-6.security: public, private or sign-in",
+      "cl-6.designer: the fields the motion scene needs"
+    ]
   }
 }

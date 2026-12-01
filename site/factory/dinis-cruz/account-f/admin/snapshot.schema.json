@@ -1,0 +1,464 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "promptugal.admin.snapshot/v1",
+  "title": "admin.promptugal.news snapshot",
+  "type": "object",
+  "required": [
+    "schema",
+    "generated",
+    "cells",
+    "agents",
+    "events",
+    "sources",
+    "gaps"
+  ],
+  "properties": {
+    "schema": {
+      "const": "promptugal.admin.snapshot/v1"
+    },
+    "generated": {
+      "type": "string",
+      "description": "UTC, from date -u"
+    },
+    "stale_after_h": {
+      "type": "number"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "read_at"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "read_at": {
+            "type": "string"
+          },
+          "commit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "what",
+          "why"
+        ],
+        "properties": {
+          "what": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "cells": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "parent",
+          "lead",
+          "children",
+          "state"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "root",
+              "region",
+              "subregion",
+              "place",
+              "data",
+              "video",
+              "home",
+              "other"
+            ]
+          },
+          "parent": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lead": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "repo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "state": {
+            "enum": [
+              "waits_on_dinis",
+              "blocked",
+              "running",
+              "idle",
+              "archived",
+              "unknown"
+            ]
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "agents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "cell",
+          "state",
+          "updated"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "e.g. cl-6.observability"
+          },
+          "role": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cell": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lead_session": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "url": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "status_bucket": {
+                "enum": [
+                  "working",
+                  "blocked",
+                  "review_ready",
+                  "completed",
+                  "failed",
+                  null
+                ]
+              },
+              "updated": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "wake": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "schedule": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "enabled": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "next": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "last_run": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "status": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "at": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "last_run": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "at": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "outcome": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "line": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "report": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "context": {
+            "type": "object",
+            "properties": {
+              "used_pct": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "source": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "board": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "backlog": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "doing": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "done": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "last_release": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "state": {
+            "enum": [
+              "waits_on_dinis",
+              "blocked",
+              "running",
+              "idle",
+              "archived",
+              "unknown"
+            ]
+          },
+          "blocked_on": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "what"
+              ],
+              "properties": {
+                "what": {
+                  "type": "string"
+                },
+                "since": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "waiting_for": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "link": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "waits_on_dinis": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "ask"
+              ],
+              "properties": {
+                "ask": {
+                  "type": "string"
+                },
+                "since": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "link": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "borrowed_by": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "updated": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "provenance": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "field name to 'file@commit' it came from"
+          }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "t",
+          "agent",
+          "kind"
+        ],
+        "properties": {
+          "t": {
+            "type": "string"
+          },
+          "agent": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "wake",
+              "run",
+              "commit",
+              "block",
+              "unblock",
+              "release",
+              "ask",
+              "answer"
+            ]
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

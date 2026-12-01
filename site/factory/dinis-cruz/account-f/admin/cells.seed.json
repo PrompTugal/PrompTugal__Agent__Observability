@@ -1,0 +1,132 @@
+{
+  "about": "Seed of the cell tree from the maestro's plan, a proposal. Leads are null where the plan names none yet; repository names are the plan's. Members (towns, districts) are listed in the plan, not copied here until Dinis approves.",
+  "cells": [
+    {
+      "id": "places",
+      "name": "PrompTugal Places",
+      "kind": "root",
+      "parent": null,
+      "lead": "cl-6.places",
+      "children": [
+        "norte",
+        "centro",
+        "lisboa-vale-do-tejo",
+        "alentejo",
+        "algarve",
+        "london"
+      ],
+      "repo": "AgileCell__Places__PrompTugal",
+      "state": "unknown",
+      "sources": [
+        "places-cells-and-admin.md (maestro, 1 Dec 2026 22:30Z): a proposal until Dinis's yes on the cell structure"
+      ]
+    },
+    {
+      "id": "norte",
+      "name": "Norte",
+      "kind": "region",
+      "parent": "places",
+      "lead": null,
+      "children": [],
+      "repo": "AgileCell__Places__Norte",
+      "state": "unknown",
+      "sources": [
+        "places-cells-and-admin.md (maestro, 1 Dec 2026 22:30Z): a proposal until Dinis's yes on the cell structure"
+      ]
+    },
+    {
+      "id": "centro",
+      "name": "Centro",
+      "kind": "region",
+      "parent": "places",
+      "lead": null,
+      "children": [],
+      "repo": "AgileCell__Places__Centro",
+      "state": "unknown",
+      "sources": [
+        "places-cells-and-admin.md (maestro, 1 Dec 2026 22:30Z): a proposal until Dinis's yes on the cell structure"
+      ]
+    },
+    {
+      "id": "lisboa-vale-do-tejo",
+      "name": "Lisboa e Vale do Tejo",
+      "kind": "region",
+      "parent": "places",
+      "lead": null,
+      "children": [],
+      "repo": "AgileCell__Places__LisboaValeDoTejo",
+      "state": "unknown",
+      "sources": [
+        "places-cells-and-admin.md (maestro, 1 Dec 2026 22:30Z): a proposal until Dinis's yes on the cell structure"
+      ]
+    },
+    {
+      "id": "alentejo",
+      "name": "Alentejo",
+      "kind": "region",
+      "parent": "places",
+      "lead": null,
+      "children": [],
+      "repo": "AgileCell__Places__Alentejo",
+      "state": "unknown",
+      "sources": [
+        "places-cells-and-admin.md (maestro, 1 Dec 2026 22:30Z): a proposal until Dinis's yes on the cell structure"
+      ]
+    },
+    {
+      "id": "algarve",
+      "name": "Algarve",
+      "kind": "region",
+      "parent": "places",
+      "lead": null,
+      "children": [
+        "barlavento",
+        "sotavento"
+      ],
+      "repo": "AgileCell__Places__Algarve",
+      "state": "unknown",
+      "sources": [
+        "places-cells-and-admin.md (maestro, 1 Dec 2026 22:30Z): a proposal until Dinis's yes on the cell structure"
+      ]
+    },
+    {
+      "id": "barlavento",
+      "name": "Barlavento (west)",
+      "kind": "subregion",
+      "parent": "algarve",
+      "lead": null,
+      "children": [],
+      "repo": null,
+      "state": "unknown",
+      "sources": [
+        "places-cells-and-admin.md (maestro, 1 Dec 2026 22:30Z): a proposal until Dinis's yes on the cell structure"
+      ]
+    },
+    {
+      "id": "sotavento",
+      "name": "Sotavento (east)",
+      "kind": "subregion",
+      "parent": "algarve",
+      "lead": null,
+      "children": [],
+      "repo": null,
+      "state": "unknown",
+      "sources": [
+        "places-cells-and-admin.md (maestro, 1 Dec 2026 22:30Z): a proposal until Dinis's yes on the cell structure"
+      ]
+    },
+    {
+      "id": "london",
+      "name": "London",
+      "kind": "other",
+      "parent": "places",
+      "lead": "cl-6.place.london",
+      "children": [],
+      "repo": null,
+      "state": "unknown",
+      "sources": [
+        "places-cells-and-admin.md (maestro, 1 Dec 2026 22:30Z): a proposal until Dinis's yes on the cell structure"
+      ]
+    }
+  ]
+}
