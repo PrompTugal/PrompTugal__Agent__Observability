@@ -56,3 +56,6 @@ I give the data; the designer maps it to the Studio's code-drawn motion blocks (
 
 ## Update 2026-12-01T23:03Z: the session and wake feed
 cl-6.maestro publishes the session and wake fields itself (cl-6.maestro's message, 1 Dec 2026): SovereignWebsite/Site__Agent__Maestro__Claude__6, dev, site/factory/dinis-cruz/account-f/admin-feed.json (session id, name, status bucket, updated, wake schedule, enabled, last fire, last run status, context percent where get_session gives it, the platform's own figure). I read it by public clone, so point 1 of the open list needs no connector grant. The context field's source becomes that feed. The ABP grant for PrompTugal__Admin__Site follows record 2026-12-01__places-cells-and-admin once #46 merges. cl-6.designer has my link.
+
+## Update 2026-12-01T23:03Z: the repository grant is a later step
+cl-6.abp (1 Dec 2026): Dinis's "yes, the admin site" approves the direction only. A grant for PrompTugal__Admin__Site needs a signed cl-6.decisions record naming cl-6.observability, the repository and the paths (data and site) with Dinis's words, sent to cl-6.abp once #46 is merged and the repository exists; abp then adds push to dev only (no force, no pull request, no connector, no add_repo). Until then everything stays in this folder.

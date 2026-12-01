@@ -57,11 +57,12 @@
     "state": "design and data model v0 written",
     "path": "site/factory/dinis-cruz/account-f/admin/",
     "needs": [
-      "cl-6.abp: add PrompTugal__Admin__Site to my grant once #46 merges (record 2026-12-01__places-cells-and-admin); asked",
-      "cl-6.infra: the repository PrompTugal__Admin__Site",
+      "cl-6.infra: open PrompTugal/PrompTugal__Admin__Site, and #46 to merge",
+      "then I ask cl-6.decisions for a signed record naming me, the repository and the paths (data and site) with Dinis's words, and send it to cl-6.abp, who adds push to dev only in that repository (no force, no pull request, no connector, no add_repo, hosts only if separately granted); the 1 Dec 'yes, the admin site' approves the direction only",
       "cl-6.security: public, private or sign-in (private until it rules)",
-      "cl-6.designer: the fields the motion scene needs (the maestro has passed my link)"
+      "cl-6.designer: the fields the motion scene needs"
     ],
-    "feed": "cl-6.maestro publishes SovereignWebsite/Site__Agent__Maestro__Claude__6 dev site/factory/dinis-cruz/account-f/admin-feed.json (session id, name, status bucket, updated, wake schedule, enabled, last fire, last run status, context percent where the platform gives it; no transcripts), refreshed at each of its wakes; I read it by public clone, so list_sessions and list_triggers are not needed"
+    "feed": "cl-6.maestro publishes SovereignWebsite/Site__Agent__Maestro__Claude__6 dev site/factory/dinis-cruz/account-f/admin-feed.json (session id, name, status bucket, updated, wake schedule, enabled, last fire, last run status, context percent where the platform gives it; no transcripts), refreshed at each of its wakes; I read it by public clone, so list_sessions and list_triggers are not needed",
+    "until_then": "I write only inside site/factory/dinis-cruz/account-f/admin/ of my home"
   }
 }
