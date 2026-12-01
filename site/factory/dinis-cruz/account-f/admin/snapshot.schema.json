@@ -59,7 +59,8 @@
         "type": "object",
         "required": [
           "what",
-          "why"
+          "why",
+          "owner"
         ],
         "properties": {
           "what": {
@@ -67,6 +68,10 @@
           },
           "why": {
             "type": "string"
+          },
+          "owner": {
+            "type": "string",
+            "description": "who can close the gap"
           }
         }
       }
@@ -82,7 +87,8 @@
           "parent",
           "lead",
           "children",
-          "state"
+          "state",
+          "short"
         ],
         "properties": {
           "id": {
@@ -142,6 +148,19 @@
             "items": {
               "type": "string"
             }
+          },
+          "short": {
+            "type": "string",
+            "maxLength": 8,
+            "description": "label for the page, at most 8 characters, never truncated by the page"
+          },
+          "weight": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "description": "optional: draw larger than the agent count would"
           }
         }
       }
@@ -154,7 +173,8 @@
           "id",
           "cell",
           "state",
-          "updated"
+          "updated",
+          "short"
         ],
         "properties": {
           "id": {
@@ -380,19 +400,21 @@
             "items": {
               "type": "object",
               "required": [
-                "ask"
+                "title",
+                "since",
+                "url"
               ],
               "properties": {
-                "ask": {
-                  "type": "string"
+                "title": {
+                  "type": "string",
+                  "maxLength": 60,
+                  "description": "plain words"
                 },
                 "since": {
-                  "type": [
-                    "string",
-                    "null"
-                  ]
+                  "type": "string",
+                  "description": "UTC"
                 },
-                "link": {
+                "url": {
                   "type": [
                     "string",
                     "null"
@@ -418,7 +440,11 @@
             "additionalProperties": {
               "type": "string"
             },
-            "description": "field name to 'file@commit' it came from"
+            "description": "field name to 'file, commit' it came from; the card shows 'from <file>, <commit>'. Every state has an entry."
+          },
+          "short": {
+            "type": "string",
+            "maxLength": 8
           }
         }
       }
@@ -441,6 +467,7 @@
           },
           "kind": {
             "enum": [
+              "state",
               "wake",
               "run",
               "commit",
@@ -456,8 +483,50 @@
               "string",
               "null"
             ]
+          },
+          "from": {
+            "enum": [
+              "waits_on_dinis",
+              "blocked",
+              "running",
+              "idle",
+              "archived",
+              "unknown",
+              null
+            ]
+          },
+          "to": {
+            "enum": [
+              "waits_on_dinis",
+              "blocked",
+              "running",
+              "idle",
+              "archived",
+              "unknown",
+              null
+            ]
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "state"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "from",
+                "to"
+              ]
+            }
+          }
+        ]
       }
     }
   }

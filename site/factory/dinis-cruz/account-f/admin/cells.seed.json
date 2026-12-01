@@ -19,7 +19,9 @@
       "state": "unknown",
       "sources": [
         "places-cells-and-admin.md (maestro, 1 Dec 2026 22:30Z): a proposal until Dinis's yes on the cell structure"
-      ]
+      ],
+      "short": "places",
+      "weight": null
     },
     {
       "id": "norte",
@@ -32,7 +34,9 @@
       "state": "unknown",
       "sources": [
         "places-cells-and-admin.md (maestro, 1 Dec 2026 22:30Z): a proposal until Dinis's yes on the cell structure"
-      ]
+      ],
+      "short": "norte",
+      "weight": null
     },
     {
       "id": "centro",
@@ -45,7 +49,9 @@
       "state": "unknown",
       "sources": [
         "places-cells-and-admin.md (maestro, 1 Dec 2026 22:30Z): a proposal until Dinis's yes on the cell structure"
-      ]
+      ],
+      "short": "centro",
+      "weight": null
     },
     {
       "id": "lisboa-vale-do-tejo",
@@ -58,7 +64,9 @@
       "state": "unknown",
       "sources": [
         "places-cells-and-admin.md (maestro, 1 Dec 2026 22:30Z): a proposal until Dinis's yes on the cell structure"
-      ]
+      ],
+      "short": "lisboa",
+      "weight": null
     },
     {
       "id": "alentejo",
@@ -71,7 +79,9 @@
       "state": "unknown",
       "sources": [
         "places-cells-and-admin.md (maestro, 1 Dec 2026 22:30Z): a proposal until Dinis's yes on the cell structure"
-      ]
+      ],
+      "short": "alentej",
+      "weight": null
     },
     {
       "id": "algarve",
@@ -87,7 +97,9 @@
       "state": "unknown",
       "sources": [
         "places-cells-and-admin.md (maestro, 1 Dec 2026 22:30Z): a proposal until Dinis's yes on the cell structure"
-      ]
+      ],
+      "short": "algarve",
+      "weight": null
     },
     {
       "id": "barlavento",
@@ -100,7 +112,9 @@
       "state": "unknown",
       "sources": [
         "places-cells-and-admin.md (maestro, 1 Dec 2026 22:30Z): a proposal until Dinis's yes on the cell structure"
-      ]
+      ],
+      "short": "barlav",
+      "weight": null
     },
     {
       "id": "sotavento",
@@ -113,7 +127,9 @@
       "state": "unknown",
       "sources": [
         "places-cells-and-admin.md (maestro, 1 Dec 2026 22:30Z): a proposal until Dinis's yes on the cell structure"
-      ]
+      ],
+      "short": "sotav",
+      "weight": null
     },
     {
       "id": "london",
@@ -126,7 +142,9 @@
       "state": "unknown",
       "sources": [
         "places-cells-and-admin.md (maestro, 1 Dec 2026 22:30Z): a proposal until Dinis's yes on the cell structure"
-      ]
+      ],
+      "short": "london",
+      "weight": null
     }
   ]
 }
