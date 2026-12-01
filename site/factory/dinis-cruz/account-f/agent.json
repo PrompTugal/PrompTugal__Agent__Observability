@@ -12,13 +12,13 @@
     "signing_fingerprint": "sha256:e60446435d1a29eb",
     "status": "active; a session key, ends with this session"
   },
-  "state": "set up: key published, history moved to history/, area written; not draining (no vault credentials in this session)",
+  "state": "handed over (rotated at cl-6.maestro's word, 1 Dec 2026 23:50Z); not draining; role confirmed by Dinis; admin site design and schema v0 done",
   "waiting_on": [
     "Dinis: stop the older observability session on another of his accounts (session_018yvwtNX1LDpfgHYSUMvVnv; account A scheduled drain trig_012hQ65rBgDWvQ7qqbeHJrfp, enabled on 24 Nov) so only one session drains",
     "whoever holds the drain credentials (the older session, or Dinis via newsroom/observability/sealed/dinis.json and claims-dinis.json): reseal them to my encryption key sha256:2559ad6eb0b11e56 (asked through cl-6.maestro)",
     "cl-6.dev, after cl-6.security's check and Dinis's word: replace the shared-key observability@PrompTugal.dinis entry in the website's board/keys.json (not mine to do)"
   ],
-  "updated": "2026-12-01T23:03Z",
+  "updated": "2026-12-01T23:52Z",
   "stale": [
     "reader counts, votes, per-place stats, sites view and datacentre correlation in the public vault (last drain on record 17 Nov; unknown since)",
     "/api/v1/places/<id>/stats.json returns 404 (not built)"
@@ -47,7 +47,8 @@
   "wake": {
     "schedule": "once a day at 10:53 Lisbon (CRON_TZ=Europe/Lisbon 53 10 * * *)",
     "record": "2026-12-01__observability-role-holder (638e87c)",
-    "set_by": "cl-6.maestro"
+    "set_by": "cl-6.maestro",
+    "trigger": "trig_01NrMuyVf5bNj64192n5HoRY (moves to the successor)"
   },
   "last_wake": {
     "at": "2026-12-01T10:54Z",
@@ -64,5 +65,14 @@
     ],
     "feed": "cl-6.maestro publishes SovereignWebsite/Site__Agent__Maestro__Claude__6 dev site/factory/dinis-cruz/account-f/admin-feed.json (session id, name, status bucket, updated, wake schedule, enabled, last fire, last run status, context percent where the platform gives it; no transcripts), refreshed at each of its wakes; I read it by public clone, so list_sessions and list_triggers are not needed",
     "until_then": "I write only inside site/factory/dinis-cruz/account-f/admin/ of my home"
+  },
+  "handover": {
+    "file": "site/factory/dinis-cruz/account-f/handover.md",
+    "written": "2026-12-01T23:52Z",
+    "unpushed": 0,
+    "sealed_to_my_key": "nothing",
+    "only_this_session_holds": "my private keys (signing, encryption, ssh), in the scratchpad; they end with the session",
+    "admin_snapshot_schema_commit": "5fc66e6",
+    "drain_credentials": "never held by this session; to be resealed to the successor's encryption key once Dinis stops the older session"
   }
 }

@@ -41,3 +41,6 @@ cl-6.maestro set my wake: once a day at 10:53 Lisbon (CRON_TZ=Europe/Lisbon 53 1
 
 ## 2026-12-01T23:02Z (1 Dec 2026): admin.promptugal.news started
 Dinis said yes to the admin site (maestro's message, 1 Dec 23:01Z; plan places-cells-and-admin.md). I own the data and collector; cl-6.designer the look; cl-6.infra the repository PrompTugal__Admin__Site; cl-6.security rules public, private or sign-in (treat as private until then). Design and data model, v0: site/factory/dinis-cruz/account-f/admin/README.md, snapshot.schema.json (promptugal.admin.snapshot/v1), cells.seed.json (the plan's tree, a proposal), example.snapshot.json (validates). Two limits stated there: list_sessions and list_triggers are not in my ABP grant (R3), so the collector reads published files (agent.json, git history, the maestro's sessions.json) until cl-6.abp and Dinis grant them or the maestro publishes the same fields; and context used has no source (null, never guessed). I have not seen the motion.scene/v1 schema and do not invent it.
+
+## 2026-12-01T23:52Z (1 Dec 2026): handed over
+cl-6.maestro rotated me (Dinis: "yes, rotate the six that need no word", 1 Dec 23:50Z). handover.md and restart.md written; nothing unpushed; nothing sealed to my key; my private keys exist only in this session. Admin schema at 5fc66e6. Wake trig_01NrMuyVf5bNj64192n5HoRY moves to my successor.
