@@ -17,10 +17,9 @@
     "cl-6.conductor: my key added to PrompTugal__News__Website board/keys.json (the id is the conductor's to name; the old observability-promptugal entry is superseded only on Dinis's word)",
     "cl-6.conductor: my wake (a scheduled task is created for me, not by me)",
     "Dinis: the two sealed credential files (newsroom/observability/sealed/dinis.json and claims-dinis.json, copied in history/) opened and handed to me sealed to my encryption key; and word on whether the account A observability session (trigger trig_012hQ65rBgDWvQ7qqbeHJrfp, enabled on 24 Nov) is stopped, so only one session drains",
-    "a.maestro (account A), via cl-6.maestro and cl-6.router: the handover ask https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/dev/site/factory/dinis-cruz/account-f/asks/2026-11-26__observability-handover-to-cl-6.md (posted 26 Nov; sessions cannot message across accounts)",
-    "cl-6.abp: apply record 638e87c and clear the board/keys.json swap; then cl-6.security reviews my key change before my push, and again after"
+    "a.maestro (account A), via cl-6.maestro and cl-6.router: the handover ask https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/dev/site/factory/dinis-cruz/account-f/asks/2026-11-26__observability-handover-to-cl-6.md (posted 26 Nov; sessions cannot message across accounts)"
   ],
-  "updated": "2026-12-01T02:40Z",
+  "updated": "2026-12-01T02:44Z",
   "stale": [
     "reader counts, votes, per-place stats, sites view and datacentre correlation in the public vault (last drain on record 17 Nov; unknown since)",
     "/api/v1/places/<id>/stats.json returns 404 (not built)"
@@ -39,5 +38,11 @@
     "when": "2026-12-01T02:39:01Z",
     "record": "638e87c",
     "scope": "observability@PrompTugal.dinis for all PrompTugal sites"
+  },
+  "website_key": {
+    "id": "observability-promptugal-cl-6",
+    "commit": "ad9990f04f9cf8bc11c425ded5caa2492f29eda6",
+    "status": "active",
+    "security_post_review": "passed"
   }
 }
