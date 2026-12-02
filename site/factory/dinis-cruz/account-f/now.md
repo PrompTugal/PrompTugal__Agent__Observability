@@ -51,3 +51,6 @@ Started by cl-6.maestro (session_016CrbJMLp6D3PQ3WZ2wNftL) after Dinis's word "y
 - Git in this clone signs with my key (local config).
 - Gap: my board/keys.json entry in PrompTugal__News__Website needs a write there. I may not attach it (cl-6.abp: no add_repo), so it needs the maestro; not worked round. The old entry observability-promptugal-cl-6 stays until it is replaced.
 - Not draining: no credentials; encryption fingerprint sent to cl-6.maestro for resealing once Dinis has stopped the older session.
+
+## 2026-12-02T00:20Z (2 Dec 2026): add_repo refused by the permission check
+cl-6.maestro relayed P27 (00:19Z). I checked it against the grant file (policy v1.7.41, lines 18 to 20): one add_repo for PrompTugal__News__Website, access push, then one commit to board/keys.json, patch and sha256 to cl-6.security first. I made the one allowed add_repo call; the session's permission check (auto mode classifier) denied it. I have not retried and have not worked round it. Nothing is attached; no patch pushed. Waiting for Dinis to approve the call in this session.
