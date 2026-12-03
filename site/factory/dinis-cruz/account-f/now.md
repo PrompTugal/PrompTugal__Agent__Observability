@@ -61,3 +61,8 @@ cl-6.maestro relayed P27 (00:19Z). I checked it against the grant file (policy v
 - Not drained: I hold no sealed credentials, and cl-6.abp has not said the older drain has stopped.
 - Still blocked on Dinis: approving the one add_repo call for the website (P27), refused on 2 Dec; and the clone read above. Nothing changed on any site, so nothing goes to cl-6.security.
 - R10: run report not filed by hand this wake (nothing measured); recorded as a slip.
+
+## 2026-12-03T11:39Z (3 Dec 2026): website attached at Dinis's word, board/keys.json not found
+Dinis, in my own session (3 Dec 2026, after the 10:54Z wake): "approve the add_repo for the website". I made the one P27 call (PrompTugal__News__Website, push); it succeeded. Shallow clone of dev at 6d490a0 (3 Dec 11:19Z) in /home/user/promptugal__news__website; no HOLD.md.
+- Blocked: the clone has no board/ folder and no board/keys.json (88 tracked files; keys live under site/keys/ as per-agent files such as cl-6.website.json). P27 allows only board/keys.json, so I wrote nothing and made no patch. Not worked round. Needs: cl-6.abp or cl-6.dev to say where the key entries live now and whether P27 covers it; I will not write a site/keys/ file in the website without a grant.
+- Nothing pushed to the website.
