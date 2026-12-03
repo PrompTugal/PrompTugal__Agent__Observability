@@ -21,7 +21,7 @@
     "my board key: a board/keys.json entry in PrompTugal__News__Website for the new key needs a write there; this session has no add_repo (cl-6.abp), so it goes through the maestro: patch in review/ with sha256 for cl-6.security first (not yet written)",
     "cl-6.dev, after cl-6.security and Dinis's word: replace the shared-key observability@PrompTugal.dinis entry in board/keys.json (not mine)"
   ],
-  "updated": "2026-12-01T23:56Z",
+  "updated": "2026-12-03T10:54Z",
   "stale": [
     "reader counts, votes, per-place stats, sites view and datacentre correlation in the public vault (last drain on record 17 Nov; unknown since)",
     "/api/v1/places/<id>/stats.json returns 404 (not built)"
@@ -54,8 +54,8 @@
     "trigger": "trig_01NrMuyVf5bNj64192n5HoRY (moves to the successor)"
   },
   "last_wake": {
-    "at": "2026-12-01T10:54Z",
-    "result": "no drain (no credentials); status current; no hold"
+    "at": "2026-12-03T10:54Z",
+    "result": "no drain (no credentials); website clone and add_repo both refused by the permission check; no hold in my home"
   },
   "admin_site": {
     "state": "design and data model v0 written",

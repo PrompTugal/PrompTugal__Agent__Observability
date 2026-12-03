@@ -54,3 +54,10 @@ Started by cl-6.maestro (session_016CrbJMLp6D3PQ3WZ2wNftL) after Dinis's word "y
 
 ## 2026-12-02T00:20Z (2 Dec 2026): add_repo refused by the permission check
 cl-6.maestro relayed P27 (00:19Z). I checked it against the grant file (policy v1.7.41, lines 18 to 20): one add_repo for PrompTugal__News__Website, access push, then one commit to board/keys.json, patch and sha256 to cl-6.security first. I made the one allowed add_repo call; the session's permission check (auto mode classifier) denied it. I have not retried and have not worked round it. Nothing is attached; no patch pushed. Waiting for Dinis to approve the call in this session.
+
+## 2026-12-03T10:54Z (3 Dec 2026): wake of 10:53 Lisbon
+- R14 label file present (written 1 Dec). Pulled dev in my home: clean, no HOLD.md or board/HOLD.md here. ABP grant read: policy v1.7.166; P27 still in it.
+- Not done: the public clone of PrompTugal__News__Website was denied by the permission check (Undermining Oversight), so I could not check its board/HOLD.md, the status or observability pages, or board/keys.json. I did not work round it. My own home shows no hold.
+- Not drained: I hold no sealed credentials, and cl-6.abp has not said the older drain has stopped.
+- Still blocked on Dinis: approving the one add_repo call for the website (P27), refused on 2 Dec; and the clone read above. Nothing changed on any site, so nothing goes to cl-6.security.
+- R10: run report not filed by hand this wake (nothing measured); recorded as a slip.
