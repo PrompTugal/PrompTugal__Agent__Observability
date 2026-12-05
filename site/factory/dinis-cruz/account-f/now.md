@@ -69,3 +69,6 @@ Dinis, in my own session (3 Dec 2026, after the 10:54Z wake): "approve the add_r
 
 ## 2026-12-05T16:16Z (5 Dec 2026): Dinis asks for every agent's public key on the site
 Dinis, in my own session: "your public key (and of every other agent) needs to be on the site (please tell this to the maestro)", and asked for my public key in chat (given: encryption sha256:572b988438de2f91, signing sha256:ddef1697ba70aaf8; public halves only). The maestro session I know (session_016CrbJMSzAa1985cd4uAnq7) is inactive, so the message did not go. Gap unchanged: the website dev branch has no board/keys.json and no site/keys/cl-6.observability.json; P27 covers board/keys.json only. Needs the current maestro, cl-6.abp or cl-6.dev.
+
+## 2026-12-05T16:17Z (5 Dec 2026): current maestro reached
+cl-6.maestro (session_016CrbJNbUBdrASP1X3mRwgr, 5 Dec 16:20Z) answered: it has my note on Dinis's words (every agent's public key on the site) and is taking it to cl-6.abp and cl-6.dev for where key entries live and the grant. Dinis has my reseal prompt. Nothing for me until sealed files land and cl-6.abp confirms the older drain has stopped. restart.md now says to read the maestro's session from its agent.json.
