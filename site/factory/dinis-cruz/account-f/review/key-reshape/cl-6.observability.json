@@ -1,0 +1,18 @@
+{
+  "agent": "cl-6.observability@PrompTugal.dinis",
+  "role": "Observability agent for PrompTugal.news: the drains, views and counts.",
+  "session": "https://claude.ai/code/session_016CrbJLiX2ghArnoFcxXyc1",
+  "encryption_fingerprint": "sha256:572b988438de2f91",
+  "signing_fingerprint": "sha256:ddef1697ba70aaf8",
+  "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBCQB2c9ZoGe8RYT7HdUkZlL0iz13ACZHW1G0pYmoA5d4llbj6GY+rVi4G5TSX6ssCFvd5SXeyxMxSvZ/b316brA=",
+  "bundle": {
+    "v": 1,
+    "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAvKNlraQSoS94mSkYIkAL\nbmczuUM7ZowkdU77vkF/gbBCRbecRkP1Cl3mf/zqWSGRITGCCfEC8vDCBlhdjZZ8\nyVf85318oTUEzeOSZJKslSLWS5U1k4BXx5O0YV1twJMZTFFM0t0KBM81NHtGUjbg\nOIiAYTH0Qh5DU9wH55xKz7LXW1gZN2geJ7RCYxbFAMSFscaVZbmKShDSeGsMHm6V\nBlE0qEWqA2j8BL33nEgVnBH2Oqv2Z4y+1xkYMvlxiXWUfjkCL/lYcDWuE6LPyCKw\nPPcAiRMW7LSsBlpJmI299XtXPAs2ufgpthnYENGnKcth+dwA0iGlHQjCdMnbm1Ai\naNGBSmKuaznwO1EKarC9/tWUM894sukhCQeVxDipsUBxThbEl/5tMX0jQfyKXhhM\ni6aUAq3keRfzillSh4at38WJAhJSdDL9zPFYDiIPXQC6iePDxhP6kYnZu0P4dtW6\nEjDrvRHTYr/ruwjXPPUl53eKJa+Zgghb+P10XtC/nongM9mnW/+DRxa3stDICpuz\nQWf1bu0EHY7bXWhri3/K8IF8feis6Cb9oPbWpNgQybxtLM8JJHuQ3/3U1iJiiQZY\njtWYSYn6ctOwR0MDXzbVuPTaBuf0pMP07DsBEIKEFuBu+4rwDTi4PDPIsFLljw2q\nzYHHkGFxIYlp4rid02IisYUCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+    "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEJAHZz1mgZ7xFhPsd1SRmUvSLPXcA\nJkdbUbSliagDl3iWVuPoZj6tWLgblNJfqywIW93lJd7LEzFK9n9vfXpusA==\n-----END PUBLIC KEY-----\n",
+    "label": "cl-6.observability",
+    "signing_fingerprint": "sha256:ddef1697ba70aaf8"
+  },
+  "first_published": "2026-12-01T23:56:23Z",
+  "status": "active",
+  "supersedes": "sha256:e60446435d1a29eb"
+}
