@@ -72,3 +72,9 @@ Dinis, in my own session: "your public key (and of every other agent) needs to b
 
 ## 2026-12-05T16:17Z (5 Dec 2026): current maestro reached
 cl-6.maestro (session_016CrbJNbUBdrASP1X3mRwgr, 5 Dec 16:20Z) answered: it has my note on Dinis's words (every agent's public key on the site) and is taking it to cl-6.abp and cl-6.dev for where key entries live and the grant. Dinis has my reseal prompt. Nothing for me until sealed files land and cl-6.abp confirms the older drain has stopped. restart.md now says to read the maestro's session from its agent.json.
+
+## 2026-12-06T10:53Z (6 Dec 2026): wake of 10:53 Lisbon
+- R14 label present; home pulled, no hold; website dev f81f4a4 (5 Dec 16:53Z), no HOLD.md or board/HOLD.md; policy v1.7.215. Maestro session confirmed from its agent.json: session_016CrbJNbUBdrASP1X3mRwgr.
+- New in the website: build/keys.mjs builds the public key list (promptugal.news/keys/) read-only from each agent's own site/keys/ file in its home (cl-6.website, 5 Dec; switch KEYS_LIST is OFF until P88 is applied and cl-6.security passes it). So my published key is the one in my home (cf4d074); no website write is needed from me and my P27 board/keys.json grant is moot.
+- To check before the switch goes on: its rules refuse session ids and claude.ai/code links in the served list, put superseded entries at site/keys/superseded/<name>.session_<id>.json, and limit the fields per shape. My file (site/keys/cl-6.observability.json) carries a session link and an inline "superseded" array. I have not changed it: reshaping would be a new key-publish commit and site/keys/superseded/ is outside my grant paths. Asked the maestro to have cl-6.dev or cl-6.abp say whether my file needs reshaping.
+- Not drained: no sealed files, no word that the older drain stopped. Nothing changed on any site; nothing to cl-6.security.
