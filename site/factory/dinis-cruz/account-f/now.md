@@ -112,3 +112,6 @@ Dinis, in my session: "can turn it back on and just adjust the security policy o
 
 ## 2026-12-12T02:42Z (12 Dec 2026): patch rebased on website dev 516230b
 Website dev moved; the first regenerated patch no longer applied. Rebuilt and verified (git apply --check OK; build and gate OK, 315 pages; Chromium test OK): review/website-obs/v2-observability.patch sha256 5a46ed1308b2f50d3e1d3ab4dcf805d4f8617d87d3641b5a7aa39d910bf501c0. My /observability/ page is dropped in favour of cl-6.website's own (views.mjs, from my signed daily file). Beacon with the IP lookup, page rules and privacy wording only.
+
+## 2026-12-12T02:45Z (12 Dec 2026): patch reworked to security's conditions (3975d6f)
+Security (via cl-6.website, 02:43Z; Dinis told security at about 02:40Z the IP lookup is fine and we keep only city and country): obs.js with a lookup allowed if city and country only; one provider no fallback; consent first; threshold of 5 on anything published; reviewed as bytes. Reworked and tested; patch sha256 1f9e0ae3a1ae423d267895e4daa6ad6a464b0beea7c8ad19d1a8441d573f8bad (review/website-obs/, README updated). Provider terms unverified (rights). /about/reader/ not edited (security's wording). Not applied: cl-6.website applies after security's pass and Dinis's confirmation of the route (browser lookup versus own collector).
