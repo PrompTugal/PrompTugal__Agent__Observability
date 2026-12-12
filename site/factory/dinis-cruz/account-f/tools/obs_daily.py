@@ -12,7 +12,7 @@ vault,day,out,key=args[:4]; MIN=5
 if FROM_DATA:
     sys.dont_write_bytecode=True; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'obs'))
     import obs_lets as lets                      # the same transform as the drain's; here its output goes only to a temporary folder
-    vault=tempfile.mkdtemp(prefix='obs-daily-'); lets.transform(FROM_DATA,vault,set(),('1970-01-01','00'),())
+    vault=tempfile.mkdtemp(prefix='obs-daily-'); lets.transform(FROM_DATA,vault,set(lets.all_hours(FROM_DATA)),('1970-01-01','00'),())   # every hour dirty: this re-classifies every tab (a new tab with no stored class would otherwise count as a reader)
 
 d=json.load(open(f'{vault}/{day}/day.json'))
 paths=sorted(((p['path'],p['views'].get('readers',0)) for p in d['pages']),key=lambda x:(-x[1],x[0]))

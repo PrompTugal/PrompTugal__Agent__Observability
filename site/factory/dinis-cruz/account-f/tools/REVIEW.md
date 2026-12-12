@@ -39,6 +39,7 @@ With --no-public the drain makes no day.json, so the daily files are computed st
 - tools/obs_daily.py --from-data <private data vault dir> <any> <day> <out> <key>: runs the same transform (obs_lets.transform) into a throwaway temporary folder, reads that day's day.json from it, writes the signed v1 file, deletes the folder. Nothing is written to any vault. Checked 12 Dec: the transform into a scratch folder gave the same totals as the public vault's day.json for all 30 days, and the 2 Dec file made this way has identical content (except the generated time and the signature) to the one made from the public vault.
 - tools/obs_daily_missing.py <data vault dir> <out> <key>: writes the file for every COMPLETED UTC day that has none; never the day in progress, never overwrites; prints each new file's sha256.
 - The files carry no time zone, language or location (a guard in obs_daily.py refuses otherwise); every listed row has at least 5 views.
+BUG FOUND AND FIXED 12 Dec 2026 (first live test record): the first version passed an empty dirty set to the transform, which skips the step that classifies new tabs, so a brand-new tab with no stored class counted as a READER (the end-to-end test record from headless Chromium, agent 'webdriver', showed as a reader view). obs_daily.py now passes every hour as dirty, which re-classifies every tab; retested: the test record is synthetic, readers 0, and all 29 older days still match the published totals. Any earlier statement here that the from-data route was checked means the old days only.
 The transform step writes the private vault's state/ files (sessions.json, drains.json), as every drain does; those are private.
 So with --no-public the whole route is: obs_drain.py --no-public; obs_daily_missing.py. It needs no change to obs_lets.py.
 
@@ -105,7 +106,7 @@ ebf804d20c1eedc7ee0b57aa6277f90bad7480bb8a4c3ae806e8ef642c9af6ad  obs/site_icons
 9d683fb738a1499c3a85aba748357dc43226237fa4e989bb86f2716000107139  obs/test_claims.py
 59d13108aed741915b83ade7abab4b6d2c58d5429474d790dafb28e29d1a2e7d  obs/test_lets.py
 7ae9b5027f808172eb67ad02749d447ead1d2be84393e747c5bb478988cf0137  obs_root/board/keys.json
-e13925174a20768d7d1685641a9b950e7612e5b86fabc980b9d2e7b515e4d5c1  obs_daily.py
+96095b1f92556ffc1e578a8f92f6ef9e2c4e3b6d10a258506e424262179d5e92  obs_daily.py
 537aa61fea9508a2519ad2b3bcb84dde38dacbbb9748a576d302bd504cbf1459  obs_daily_missing.py
 5b7306e608aaf619985d7b98fab3b3762581db8359d28447b75908ae04a3dc16  obs_snapshot.py
 ```
