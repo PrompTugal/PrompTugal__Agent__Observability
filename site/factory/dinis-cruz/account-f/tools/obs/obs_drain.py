@@ -22,7 +22,7 @@ import argparse, base64, collections, json, os, subprocess, sys, time, urllib.er
 
 sys.dont_write_bytecode = True                                           # no __pycache__ in the clone (the gate refuses it)
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+ROOT = os.environ.get('OBS_ROOT') or os.path.dirname(os.path.dirname(os.path.dirname(HERE)))   # OBS_ROOT: the folder with board/keys.json (cl-6.observability, 12 Dec 2026; the only change from the old site's copy)
 sys.path.insert(0, HERE)
 import obs_lets as lets
 import obs_banner as banner
