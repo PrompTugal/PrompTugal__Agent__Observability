@@ -151,3 +151,6 @@ Via cl-6.website: rights passed footer states (a) counting on / (b) not counted,
 
 ## 2026-12-12T03:19Z (12 Dec 2026): v6 final patch sent
 Rights sent its text directly (03:17Z): DNT or GPC line EN and PT; two flags, versioned consent; "Count my visits" counts at once only if the notice beside it states what is counted. Built and tested: v2-observability-v6.patch sha256 0bd71b993d8874b07069ece6f8a30b78fa1c5a15308259d35dc505cd423b0a6b (obs.js 6a79c81d68e2cff5c2a513d8eecc29ba9f9afca0e61305281ee52d8cb872b62f, obs.json b149e12f313519c51b28c5c6c32c52067f0bab15b4b75683517515d19799f3fb), applies clean to website dev b8b1d25. Sent to cl-6.website for security's review as bytes and the dev's commit; I cannot push to the website.
+
+## 2026-12-12T03:22Z (12 Dec 2026): v6b, Count my visits counts at once
+Rights' ruling (d), relayed by cl-6.website: Count my visits may count at once (explicit, informed click, details link beside it, writes the consent flag; versioned). Built and tested: v2-observability-v6b.patch sha256 283a3be531931ad68879f00ef35cdad9f4721a7a1388ac0d7cc02bd24b52854d (obs.js 7c105b5a9d6643346a9f07ca6a8f8a34d0c4001fc5402d38f563bd89fd0c302a, obs.json b149e12f313519c51b28c5c6c32c52067f0bab15b4b75683517515d19799f3fb unchanged); supersedes v6 (0bd71b99...). Applies clean to dev b8b1d25.
