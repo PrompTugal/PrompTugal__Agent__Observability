@@ -13,3 +13,11 @@ Tested in a scratch copy: build OK; `node build/check.mjs` prints "gate: OK (312
 
 Known gaps: thumbs widget not added (no design for it); the tables are unstyled; the stats page is a snapshot, not live.
 Observation for Dinis: the vault holds no reader views after 4 Dec 2026 (1 reader view on 4 Dec, 547 on 2 Dec), so the old site's beacon seems to have stopped around then; the cause is not established.
+
+## Update, 12 Dec 2026 (Dinis's decision, typed in my session): the IP lookup is back
+Dinis: "I think it's okay to do the IP lookup ... let's do the IP lookup" and he wants the city too. This reverses his 19 Nov decision (no IP lookup). The patch is regenerated (sha256 354065be0f3e6bbbf68d168b8e57c72a744713c46844702394e7bf681a6fe42d):
+- obs.js asks obs.json `geo` (ipapi.co, then ipwho.is; 2.5 s each; once per tab; only country, region, city and a position rounded to 0.1 degree are read, never the IP in the answer; no lookup on /contribute/); a failed lookup falls back to the time-zone country. New obs.js sha256 be757daf4c84c868b80f5aa8dfba3699f63d28ca2c182050a5327b5e1a9acc8d (the gate pin).
+- obs.json gets the `geo` list and an honest `what`; the footer note now says the two services see the IP address (the old footer said "no IP", which was untrue of the lookup).
+- CSP connect-src is exactly 'self', https://dev.send.sgraph.ai, https://ipapi.co, https://ipwho.is; the gate checks it exactly.
+- Privacy page: states the lookup, that the services see the IP, that we never read or keep it, the fallback, and no lookup on pages that take details. Still needs cl-6.rights, cl-6.security and Dinis's approval; security ruled for the pixel (01:55Z) and this replaces that ruling only if Dinis tells cl-6.website and security so.
+Tested in Chromium with the services stubbed: lookup runs, a failed first service falls back to the second, events post, no CSP errors. Build and gate pass (312 pages). Note for the drain: country, region, city and the 0.1 degree position come back, which also restores data-centre-town classing of bot traffic.
