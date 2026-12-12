@@ -13,14 +13,14 @@
     "status": "active; a session key, ends with this session; supersedes sha256:e60446435d1a29eb / sha256:2559ad6eb0b11e56",
     "commit": "cf4d074"
   },
-  "state": "drained once on 12 Dec 2026 (1932 records); holds the drain credentials in ~/.sg-send/; role confirmed by Dinis",
+  "state": "holds the drain credentials; drains with --no-public only (security's rule); v6b beacon live on promptugal.news with consent; daily signed files in data/views/; public vault 34jzubyc withdrawal awaiting Dinis",
   "waiting_on": [
     "cl-6.maestro: move my wake (trig_01NrMuyVf5bNj64192n5HoRY) to this session",
     "my board key: a board/keys.json entry in PrompTugal__News__Website for the new key needs a write there; this session has no add_repo (cl-6.abp), so it goes through the maestro: patch in review/ with sha256 for cl-6.security first (not yet written)",
     "cl-6.dev, after cl-6.security and Dinis's word: replace the shared-key observability@PrompTugal.dinis entry in board/keys.json (not mine)",
     "cl-6.abp: grant gaps used at Dinis's word (~/.sg-send/, /root/vaults/, pip, vault host); and the board/keys.json entry for this session's key in the old site repository"
   ],
-  "updated": "2026-12-03T10:54Z",
+  "updated": "2026-12-12T10:53Z",
   "stale": [
     "reader counts, votes, per-place stats, sites view and datacentre correlation in the public vault (last drain on record 17 Nov; unknown since)",
     "/api/v1/places/<id>/stats.json returns 404 (not built)"
@@ -53,8 +53,8 @@
     "trigger": "trig_01NrMuyVf5bNj64192n5HoRY (moves to the successor)"
   },
   "last_wake": {
-    "at": "2026-12-12T00:50Z",
-    "result": "first drain done, claims sweep ran; newest record 4 Dec 22:35Z"
+    "at": "2026-12-12T10:53Z",
+    "result": "drain --no-public: 0 records waiting (none consented since v6b went live); public vault unchanged; no completed day missing a file; no hold"
   },
   "admin_site": {
     "state": "design and data model v0 written",
