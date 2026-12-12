@@ -2,7 +2,7 @@
 
 What it is: the drain that opens the sealed page-view records from the write-only lanes, keeps raw records in the PRIVATE vault, and publishes counts only to the PUBLIC vault; then a daily signed aggregate (tools/obs_daily.py) is made from the public vault's day files. Files: tools/obs/ (copied from the old site, PrompTugal__News__Website__WebSumit-Edition 6ae8e470, newsroom/tools/obs/), tools/obs_root/board/keys.json (the agents' public keys, frozen copy from that commit), tools/obs_daily.py, tools/obs_snapshot.py.
 
-Changed from the old site's copy: ONE line, obs_drain.py line 25: ROOT may come from the environment (OBS_ROOT), so the drain can run from this home with its frozen keys file. Everything else is byte for byte the old site's file (diff below).
+Changed from the old site's copy: obs_drain.py only (line 25: ROOT may come from OBS_ROOT; and --no-public, below). Everything else is byte for byte the old site's file.
 
 ## How it runs
 `OBS_ROOT=<home>/tools/obs_root PATH=<dir with an sgit wrapper>:$PATH python3 -I tools/obs/obs_drain.py [--dry] [--all]` (python3 -I, no site customisation). Credentials only from ~/.sg-send/obs-promptugal/creds.json and ~/.sg-send/claims-promptugal/ (mode 600, never in this repository); the sgit access token only from the environment (a small wrapper passes it as --token; nothing on disk). Self-test: python3 -I tools/obs/test_lets.py prints OK.
@@ -20,24 +20,76 @@ Changed from the old site's copy: ONE line, obs_drain.py line 25: ROOT may come 
 - The 18 Nov script had a tab-counting bug; this copy has the fix (obs_lets.py); a full recompute (--all) over all 29 days on 12 Dec left every day's totals unchanged.
 - The claims sweep at the end needs local clones of the pool and ledger vaults (made with sgit clone from the credentials); its failure is non-fatal.
 
-## What the public vault publishes about place, checked 12 Dec 2026
-I searched every latest/*.json, every <day>/day.json and data/public.json of the public vault for the keys city, region, lat, lon, tz, timezone and lang. Result: no reader city, region, position, time zone or browser language is published anywhere. The only matches are (1) latest/datacentre.json: a fixed list of 16 cloud and data-centre towns (Ashburn, Boardman, Boydton, Chase City, Council Bluffs, Cupertino, Des Moines, Lenoir, Manassas, Moncks Corner, Oak Hill, Prineville, Quincy, Reston, Santa Clara, The Dalles; 12 present in the data) with tab counts, group counts and the share of tabs with one fingerprint (desktop, en-US, no referrer, one page), published to show bot traffic from those towns is synthetic; (2) latest/investors.json: the PAGE language of the investor pages (en, pt, es, fr), not the browser's. The v6b beacon sends no city, so datacentre.json will stop being updated by new data (existing figures stay). The daily files (tools/obs_daily.py) carry none of these.
+## CORRECTION (12 Dec 2026, after cl-6.security returned the drain at 03:30Z): what the public vault publishes
+My first version of this section said no reader city, region or position is published. THAT WAS WRONG: my search looked for keys named city, region, lat and lon, and latest/places.json stores places as arrays, so it was missed. Checked again by structure on 12 Dec 2026 (old data, 6 Nov to 4 Dec):
+- latest/places.json: 41 city rows, each with a position rounded to 0.1 degree (all 41), 27 with reader views above 0, 6 rows with fewer than 5 reader views (the rule city_min = 5 counts tabs, not views); 53 country rows, 30 region rows; from before the switch of 19 Nov.
+- latest/feed.json: 296 events (a page path and a minute, with a count n and a group), from 3 Dec 09:03Z to 4 Dec 22:35Z; 293 of them have n = 1, all have n under 5; none are in the team group.
+- latest/links.json: 95 ?via tags, with tabs, pages, countries, city names, referrers, first and last times; 94 have fewer than 5 tabs (62 a single tab); 75 list city names; 93 tags are word-like.
+- latest/team.json: 0 people today (no named person is published now); the code can publish named reads for people who sign with a person key.
+- <day>/<hh>/hour.json: 583 files, each with per-minute lists; day.json, flows, pages, reading, sites, votes, investors and places-stats files carry no threshold of 5 either (security's finding).
+- latest/datacentre.json: the fixed list of cloud data-centre towns with fingerprint shares; latest/investors.json: the investor PAGE language.
+The first drains of 12 Dec (00:48Z and 03:09Z, at Dinis's word, before security had reviewed the drain) rewrote these public files from the old data; the files were already live from the earlier drains (last before mine: 30 Nov).
 
-## Diff of obs_drain.py against the old site's copy
+## --no-public (added 12 Dec 2026, at security's ruling)
+obs_drain.py --no-public writes NOTHING to the public vault: no transform, no latest/, no day or hour files, no data/public.json, and no claims count (the claims sweep writes claims/daily.json to the public vault, so it is skipped too). Raw records go to the private vault and are marked processed as before. Tested 12 Dec 03:28Z against the live lanes (0 records waiting): the public vault's files were byte-identical before and after (a fingerprint of every file) and it stayed in sync with its remote. Not tested with records waiting. Until security passes a change to obs_lets.py, every drain of this agent uses --no-public.
+To do before anything new is published (security 03:30Z): a threshold of 5 on every public file; no per-minute traffic; links.json private, or only tags with 5 or more tabs; team rows only with each person's consent.
+
+## Diff of obs_drain.py against the old site's copy (6ae8e470)
 ```
 25c25
 < ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 ---
 > ROOT = os.environ.get('OBS_ROOT') or os.path.dirname(os.path.dirname(os.path.dirname(HERE)))   # OBS_ROOT: the folder with board/keys.json (cl-6.observability, 12 Dec 2026; the only change from the old site's copy)
+138a139
+>     ap.add_argument('--no-public', action='store_true', help='write NOTHING to the public vault (no transform, no latest/, no day or hour files, no data/public.json, no claims count); raw records go to the private vault and are marked processed (cl-6.security, 12 Dec 2026)')
+139a141
+>     global NO_PUBLIC; NO_PUBLIC = o.no_public
+214,226c216,231
+<     dirty = set(lets.all_hours(data)) if o.all else touched
+<     got = lets.transform(data, pub, dirty, now_hour, roster(keys))
+<     phase('transform')
+<     lets.save_drains(data, pub, {'at': stamp, 'by': os.environ.get('OBS_BY', AGENT), 'records': len(rows), 'via': 'drain', 'secs': round(time.time() - t_start, 1),
+<                                  'phases': dict(T), 'lanes': {str(k): v for k, v in by_lane.items()}, 'lane_count': len(c['tokens'])})
+<     allrows = [r for d, h in lets.all_hours(data) for r in lets.hour_rows(data, d, h)]
+<     os.makedirs(os.path.join(pub, 'data'), exist_ok=True)
+<     with open(os.path.join(pub, 'data', 'public.json'), 'w') as f: json.dump(public(allrows, stamp), f, indent=1)
+<     r = subprocess.run(['sgit', 'commit', f'publish {stamp}'], cwd=pub, capture_output=True, text=True)
+<     if not any(w in (r.stdout + r.stderr).lower() for w in ('nothing', 'no changes')):
+<         p = subprocess.run(['sgit', 'push'], cwd=pub, capture_output=True, text=True)
+<         if p.returncode: print(f'obs_drain: push of the public vault failed (exit {p.returncode})'); odd.append('the public vault push failed')
+<     phase('publish')
+---
+>     if o.no_public:                                                  # nothing is transformed or published; --all later recomputes every hour
+>         got = {'hours': 0, 'days': 0, 'pages': 0, 'agents': 0}; phase('transform'); phase('publish')
+>     else:
+>         dirty = set(lets.all_hours(data)) if o.all else touched
+>         got = lets.transform(data, pub, dirty, now_hour, roster(keys))
+>         phase('transform')
+>         lets.save_drains(data, pub, {'at': stamp, 'by': os.environ.get('OBS_BY', AGENT), 'records': len(rows), 'via': 'drain', 'secs': round(time.time() - t_start, 1),
+>                                      'phases': dict(T), 'lanes': {str(k): v for k, v in by_lane.items()}, 'lane_count': len(c['tokens'])})
+>         allrows = [r for d, h in lets.all_hours(data) for r in lets.hour_rows(data, d, h)]
+>         os.makedirs(os.path.join(pub, 'data'), exist_ok=True)
+>         with open(os.path.join(pub, 'data', 'public.json'), 'w') as f: json.dump(public(allrows, stamp), f, indent=1)
+>         r = subprocess.run(['sgit', 'commit', f'publish {stamp}'], cwd=pub, capture_output=True, text=True)
+>         if not any(w in (r.stdout + r.stderr).lower() for w in ('nothing', 'no changes')):
+>             p = subprocess.run(['sgit', 'push'], cwd=pub, capture_output=True, text=True)
+>             if p.returncode: print(f'obs_drain: push of the public vault failed (exit {p.returncode})'); odd.append('the public vault push failed')
+>         phase('publish')
+234a240
+> NO_PUBLIC = False
+249c255
+<     sweep_claims()
+---
+>     if not NO_PUBLIC: sweep_claims()
 ```
 
-## sha256 of every file (this commit)
+## sha256 of every file (obs_drain.py changed with --no-public; the others as before)
 ```
 d8d5fdcddf1952118782026e4d713e64a56c9402e21b685b8487814725fb0196  obs/claims_lib.py
 b2a0e5d886082af8b31ba7a0455162e7e08beca516ed44bd364a8b36ba3e2738  obs/claims_setup.py
 a620a2de04bac403f8a50cd493100198cc2b480c56e5d302fc3988e35a0df00b  obs/claims_sweep.py
 c244aaf7405f990b5344d5e553ebf1fcca8837bfbbcf54aea03fcf3fce7996c2  obs/obs_banner.py
-968ab48b1a2dd57975cdd17bed26f02e5b067d644a70aeac233c32451439353a  obs/obs_drain.py
+b6780845a4ed1febd1234e65165d6d6d765af31b514e9d9fe7096cbe0fc7a284  obs/obs_drain.py
 a01ee4d343f8d8b2448bde948116c0cb968c3aa9ad8a854ce4ed17ce7c5bd578  obs/obs_lets.py
 2ac2f073cebeb8b468d929817bc8f21b490880c19c8819edb690e1d4c14bf18b  obs/obs_setup.py
 c7f24eca559fc351ec90852762f53881f520fc53247fc332b3ab7eb841ed1a62  obs/pool_mint.py

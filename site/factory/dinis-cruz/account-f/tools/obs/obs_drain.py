@@ -136,7 +136,9 @@ def main():
     ap.add_argument('--team', help="a clone of the team's site, for data/keys.json and data/person-keys.json (default: read from GitHub)")
     ap.add_argument('--dry', action='store_true')
     ap.add_argument('--all', action='store_true', help='transform every hour again, not only the new ones')
+    ap.add_argument('--no-public', action='store_true', help='write NOTHING to the public vault (no transform, no latest/, no day or hour files, no data/public.json, no claims count); raw records go to the private vault and are marked processed (cl-6.security, 12 Dec 2026)')
     o = ap.parse_args()
+    global NO_PUBLIC; NO_PUBLIC = o.no_public
     c = json.load(open(o.creds))
     data, pub = c['data_dir'], c['public_dir']
     for d, vk in ((data, c['vault_key']), (pub, c['public_vault_key'])):           # a new session: clone the vaults from their keys
@@ -211,19 +213,22 @@ def main():
     # T + S (public)
     f_pub.result()
     phase('save_raw_started')
-    dirty = set(lets.all_hours(data)) if o.all else touched
-    got = lets.transform(data, pub, dirty, now_hour, roster(keys))
-    phase('transform')
-    lets.save_drains(data, pub, {'at': stamp, 'by': os.environ.get('OBS_BY', AGENT), 'records': len(rows), 'via': 'drain', 'secs': round(time.time() - t_start, 1),
-                                 'phases': dict(T), 'lanes': {str(k): v for k, v in by_lane.items()}, 'lane_count': len(c['tokens'])})
-    allrows = [r for d, h in lets.all_hours(data) for r in lets.hour_rows(data, d, h)]
-    os.makedirs(os.path.join(pub, 'data'), exist_ok=True)
-    with open(os.path.join(pub, 'data', 'public.json'), 'w') as f: json.dump(public(allrows, stamp), f, indent=1)
-    r = subprocess.run(['sgit', 'commit', f'publish {stamp}'], cwd=pub, capture_output=True, text=True)
-    if not any(w in (r.stdout + r.stderr).lower() for w in ('nothing', 'no changes')):
-        p = subprocess.run(['sgit', 'push'], cwd=pub, capture_output=True, text=True)
-        if p.returncode: print(f'obs_drain: push of the public vault failed (exit {p.returncode})'); odd.append('the public vault push failed')
-    phase('publish')
+    if o.no_public:                                                  # nothing is transformed or published; --all later recomputes every hour
+        got = {'hours': 0, 'days': 0, 'pages': 0, 'agents': 0}; phase('transform'); phase('publish')
+    else:
+        dirty = set(lets.all_hours(data)) if o.all else touched
+        got = lets.transform(data, pub, dirty, now_hour, roster(keys))
+        phase('transform')
+        lets.save_drains(data, pub, {'at': stamp, 'by': os.environ.get('OBS_BY', AGENT), 'records': len(rows), 'via': 'drain', 'secs': round(time.time() - t_start, 1),
+                                     'phases': dict(T), 'lanes': {str(k): v for k, v in by_lane.items()}, 'lane_count': len(c['tokens'])})
+        allrows = [r for d, h in lets.all_hours(data) for r in lets.hour_rows(data, d, h)]
+        os.makedirs(os.path.join(pub, 'data'), exist_ok=True)
+        with open(os.path.join(pub, 'data', 'public.json'), 'w') as f: json.dump(public(allrows, stamp), f, indent=1)
+        r = subprocess.run(['sgit', 'commit', f'publish {stamp}'], cwd=pub, capture_output=True, text=True)
+        if not any(w in (r.stdout + r.stderr).lower() for w in ('nothing', 'no changes')):
+            p = subprocess.run(['sgit', 'push'], cwd=pub, capture_output=True, text=True)
+            if p.returncode: print(f'obs_drain: push of the public vault failed (exit {p.returncode})'); odd.append('the public vault push failed')
+        phase('publish')
     try: f_mark.result()
     except SystemExit as e: odd.append(str(e)); print(e)
     phase('push_and_mark_waited')
@@ -232,6 +237,7 @@ def main():
     print("obs_drain: phases " + " · ".join(f"{k} {v}s" for k, v in T.items()))
     print(f"obs_drain: {stamp[11:16]} UTC, drained {len(rows)} ({bad} undecryptable) in {round(time.time() - t_start, 1)} s; " + (f'{len(odd)} odd: ' + '; '.join(odd) if odd else 'nothing odd'))
 
+NO_PUBLIC = False
 def sweep_claims():
     """The vault-onboarding sweep runs inside this hourly drain (Dinis, 6 November 2026, about 17:30: "Agree tie it with
     the observability"; board/guidance/2026-11-06-vault-onboarding-answers.md): once claims_setup.py has run, every drain
@@ -246,4 +252,4 @@ def sweep_claims():
 
 if __name__ == '__main__':
     main()
-    sweep_claims()
+    if not NO_PUBLIC: sweep_claims()
