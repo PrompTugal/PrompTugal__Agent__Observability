@@ -118,3 +118,6 @@ Security (via cl-6.website, 02:43Z; Dinis told security at about 02:40Z the IP l
 
 ## 2026-12-12T02:49Z (12 Dec 2026): security returned the patch; five fixes made
 Security c8668b9 (via cl-6.website): returned for five fixes (pin obs.json, privacy wording, header comment, footer link, validate the lookup answer). Done and tested; patch sha256 56e3a7b0852a50c1d942aba13f0aed754580178af337b8f1c564c093dbda5545 (obs.js f8362e421df94f2221f9d94e84e6f23c98e44f9789f5026db2aa767e777fa00d, obs.json 00ae76e4cb6594ebf4fbd32e6648c6f585aaa5b68e88400496746e115296298c). Route still open (Dinis): rights found ipapi.co's free plan not for production, 24-hour retention, IP to Kloudend. Held; nothing applied. Security also wants the drain code as bytes: tools/obs/ in my home (commit cb3aee5, current set from the old site).
+
+## 2026-12-12T02:50Z (12 Dec 2026): schema v2 drafted
+cl-6.website (relaying security 977bf33, Dinis about 02:40Z: IP lookup for city and country at the collector only, local database, separate daily counts, threshold 5) asked for a draft of schema v2. Done: data/schema/views.v2.schema.json, views.v2.example.json (invented numbers, marked), README.md; the example validates and six crossing attempts are rejected. No collector built or granted. 977bf33 conflicts with security's 02:43Z ipapi.co ruling; cl-6.website asked security which stands.

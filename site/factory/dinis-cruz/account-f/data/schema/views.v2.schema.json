@@ -1,0 +1,286 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "views.v2.schema.json",
+  "title": "PrompTugal.news daily views aggregate, schema v2 (DRAFT, cl-6.observability, 12 Dec 2026)",
+  "description": "One day, counts only. Built to cl-6.security 977bf33 (as relayed): geography is published as SEPARATE daily counts and is never crossed with path or referrer; a value under min_count folds into 'other'; a small city folds into its country's other_cities, a small country into other_countries. The IP address is read in memory at the collector only and never appears here. v1 fields are unchanged.",
+  "type": "object",
+  "required": [
+    "v",
+    "day",
+    "generated",
+    "source",
+    "min_count",
+    "views",
+    "classes",
+    "geo",
+    "sig"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "cc": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "plain": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "pattern": "^[^<>&\"\\\\/{}()\\[\\];=?#@$%*+|^~`\\u0000-\\u001f]+$",
+      "description": "Plain text: no markup, quotes, brackets or control characters."
+    }
+  },
+  "properties": {
+    "v": {
+      "const": 2
+    },
+    "day": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "generated": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string",
+      "description": "Where the counts were made: the collector and its commit."
+    },
+    "min_count": {
+      "const": 5,
+      "description": "Every listed row has views >= min_count; the rest is folded."
+    },
+    "views": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total",
+        "by_path",
+        "by_referrer_host",
+        "other"
+      ],
+      "properties": {
+        "total": {
+          "$ref": "#/$defs/count",
+          "description": "Reader views only; crawlers, synthetic and team traffic are in classes, never in total."
+        },
+        "by_path": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "views"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "maxLength": 200,
+                "not": {
+                  "pattern": "[?#]"
+                }
+              },
+              "views": {
+                "$ref": "#/$defs/count"
+              }
+            }
+          }
+        },
+        "by_referrer_host": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "host",
+              "views"
+            ],
+            "properties": {
+              "host": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "views": {
+                "$ref": "#/$defs/count"
+              }
+            }
+          }
+        },
+        "other": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "paths",
+            "path_views",
+            "referrers",
+            "referrer_views"
+          ],
+          "properties": {
+            "paths": {
+              "$ref": "#/$defs/count"
+            },
+            "path_views": {
+              "$ref": "#/$defs/count"
+            },
+            "referrers": {
+              "$ref": "#/$defs/count"
+            },
+            "referrer_views": {
+              "$ref": "#/$defs/count"
+            }
+          }
+        }
+      }
+    },
+    "classes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "readers",
+        "crawlers",
+        "synthetic",
+        "team"
+      ],
+      "properties": {
+        "readers": {
+          "$ref": "#/$defs/count"
+        },
+        "crawlers": {
+          "$ref": "#/$defs/count"
+        },
+        "synthetic": {
+          "$ref": "#/$defs/count"
+        },
+        "team": {
+          "$ref": "#/$defs/count"
+        }
+      }
+    },
+    "geo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "basis",
+        "by_country",
+        "other_countries"
+      ],
+      "description": "Reader views by place. A SEPARATE count: no row here carries a path or a referrer, and no views row carries a place.",
+      "properties": {
+        "basis": {
+          "enum": [
+            "collector-local-database",
+            "browser-time-zone",
+            "none"
+          ],
+          "description": "How the place was found. The route decides; a third-party API is not allowed by 977bf33."
+        },
+        "database": {
+          "type": "string",
+          "description": "The local database and its licence and attribution, e.g. DB-IP Lite (CC BY 4.0). Required when basis is collector-local-database."
+        },
+        "by_country": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "country_code",
+              "views",
+              "cities",
+              "other_cities"
+            ],
+            "properties": {
+              "country_code": {
+                "$ref": "#/$defs/cc"
+              },
+              "views": {
+                "$ref": "#/$defs/count",
+                "description": "All reader views from this country, including those of folded cities."
+              },
+              "cities": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "city",
+                    "views"
+                  ],
+                  "properties": {
+                    "city": {
+                      "$ref": "#/$defs/plain"
+                    },
+                    "views": {
+                      "$ref": "#/$defs/count"
+                    }
+                  }
+                }
+              },
+              "other_cities": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "cities",
+                  "views"
+                ],
+                "properties": {
+                  "cities": {
+                    "$ref": "#/$defs/count"
+                  },
+                  "views": {
+                    "$ref": "#/$defs/count"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "other_countries": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "countries",
+            "views"
+          ],
+          "properties": {
+            "countries": {
+              "$ref": "#/$defs/count"
+            },
+            "views": {
+              "$ref": "#/$defs/count"
+            }
+          },
+          "description": "Countries under min_count, with all their cities, folded here."
+        }
+      }
+    },
+    "sig": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "alg",
+        "key",
+        "over",
+        "value"
+      ],
+      "properties": {
+        "alg": {
+          "const": "ecdsa-p256-sha256"
+        },
+        "key": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{16}$"
+        },
+        "over": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

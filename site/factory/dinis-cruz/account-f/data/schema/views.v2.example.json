@@ -1,0 +1,24 @@
+{
+  "v": 2,
+  "day": "2099-01-01",
+  "generated": "2099-01-02T00:05Z",
+  "source": "EXAMPLE WITH INVENTED NUMBERS, only to show the shape; not a measurement",
+  "min_count": 5,
+  "views": {
+    "total": 120,
+    "by_path": [ { "path": "/", "views": 60 }, { "path": "/regions/", "views": 25 } ],
+    "by_referrer_host": [ { "host": "www.linkedin.com", "views": 8 } ],
+    "other": { "paths": 6, "path_views": 35, "referrers": 4, "referrer_views": 7 }
+  },
+  "classes": { "readers": 120, "crawlers": 40, "synthetic": 0, "team": 0 },
+  "geo": {
+    "basis": "collector-local-database",
+    "database": "DB-IP Lite (CC BY 4.0), attribution on the privacy page",
+    "by_country": [
+      { "country_code": "PT", "views": 90, "cities": [ { "city": "Lisbon", "views": 40 }, { "city": "Porto", "views": 22 } ], "other_cities": { "cities": 5, "views": 28 } },
+      { "country_code": "ES", "views": 17, "cities": [], "other_cities": { "cities": 9, "views": 17 } }
+    ],
+    "other_countries": { "countries": 4, "views": 13 }
+  },
+  "sig": { "alg": "ecdsa-p256-sha256", "key": "sha256:ddef1697ba70aaf8", "over": "canonical JSON of this file without sig (sorted keys, compact, UTF-8)", "value": "EXAMPLE-NOT-A-SIGNATURE" }
+}
