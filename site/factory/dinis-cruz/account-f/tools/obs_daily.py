@@ -19,6 +19,11 @@ doc={'v':1,'day':day,'generated':d['computed'],'source':'public vault 34jzubyc, 
           'by_referrer_host':[{'host':h,'views':n} for h,n in rkeep],
           'other':{'paths':len(fold),'path_views':sum(n for _,n in fold),'referrers':len(rfold),'referrer_views':sum(n for _,n in rfold)}},
  'classes':{k:t[k]['views'] for k in ('readers','crawlers','synthetic','team')}}
+# cl-6.rights (12 Dec 2026, 03:07Z): daily files may publish country only, never the time-zone name or the browser language. This tool
+# never reads those fields; this guard refuses to write a file whose shape or text says otherwise.
+import re
+assert set(doc)=={'v','day','generated','source','min_count','views','classes'}, 'unexpected top-level field'
+assert not re.search(r'time ?zone|"tz"|lang(uage)?|\b(Europe|America|Asia|Africa|Atlantic|Pacific)/[A-Z]',json.dumps(doc),re.I), 'a time zone or language must not be published'
 canon=json.dumps(doc,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()
 with tempfile.NamedTemporaryFile(delete=False) as f: f.write(canon); tmp=f.name
 sig=subprocess.check_output(['openssl','dgst','-sha256','-sign',key,tmp]); os.unlink(tmp)
