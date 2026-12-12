@@ -121,3 +121,6 @@ Security c8668b9 (via cl-6.website): returned for five fixes (pin obs.json, priv
 
 ## 2026-12-12T02:50Z (12 Dec 2026): schema v2 drafted
 cl-6.website (relaying security 977bf33, Dinis about 02:40Z: IP lookup for city and country at the collector only, local database, separate daily counts, threshold 5) asked for a draft of schema v2. Done: data/schema/views.v2.schema.json, views.v2.example.json (invented numbers, marked), README.md; the example validates and six crossing attempts are rejected. No collector built or granted. 977bf33 conflicts with security's 02:43Z ipapi.co ruling; cl-6.website asked security which stands.
+
+## 2026-12-12T02:53Z (12 Dec 2026): Dinis proposes a Cloudflare worker for the lookup
+Dinis, in my session: use the Cloudflare agent and worker for the place lookup ("why don't we just get it from there?"), use ipapi.co for now, and asked for a brief for the Cloudflare agent: a service that returns the city and country and a couple of properties, with no logs captured. Wrote briefs/2026-12-12-geo-worker.md (Worker answering from request.cf, never reading the IP, no logs, CORS to our origins only, schema of the answer, what to send back). Interim ipapi.co is blocked by rights (not for production, 24 h retention) and security 977bf33: Dinis must tell security. Nothing applied; no grant asked.
