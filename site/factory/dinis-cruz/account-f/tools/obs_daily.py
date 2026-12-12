@@ -1,11 +1,19 @@
 #!/usr/bin/env python3
 """One day's public aggregate, schema v1 (cl-6.observability, 12 Dec 2026). From the public vault's <day>/day.json (counts only).
-  python3 -I obs_daily.py <vault clone dir> <day> <out dir> <signing key PEM>
+  python3 -I obs_daily.py [--from-data <private data vault dir>] <public vault clone dir, or any dir with --from-data> <day> <out dir> <signing key PEM>
 views.total counts readers only: crawlers, synthetic (test) and team traffic are reported apart in classes and never in total.
 A path or referrer host with fewer than 5 reader views in the day folds into 'other'. Signed with the agent's own P-256 key
 (ECDSA, SHA-256) over the canonical JSON of the file without 'sig' (sorted keys, compact separators, UTF-8)."""
-import json,sys,subprocess,base64,hashlib,os,tempfile
-vault,day,out,key=sys.argv[1:5]; MIN=5
+import json,sys,subprocess,base64,hashlib,os,tempfile,shutil
+args=sys.argv[1:]; FROM_DATA=None
+if '--from-data' in args:                       # compute from the PRIVATE data vault into a throwaway folder: nothing is written to the public vault
+    i=args.index('--from-data'); FROM_DATA=args[i+1]; del args[i:i+2]
+vault,day,out,key=args[:4]; MIN=5
+if FROM_DATA:
+    sys.dont_write_bytecode=True; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'obs'))
+    import obs_lets as lets                      # the same transform as the drain's; here its output goes only to a temporary folder
+    vault=tempfile.mkdtemp(prefix='obs-daily-'); lets.transform(FROM_DATA,vault,set(),('1970-01-01','00'),())
+
 d=json.load(open(f'{vault}/{day}/day.json'))
 paths=sorted(((p['path'],p['views'].get('readers',0)) for p in d['pages']),key=lambda x:(-x[1],x[0]))
 keep=[(p,n) for p,n in paths if n>=MIN]; fold=[(p,n) for p,n in paths if 0<n<MIN]
@@ -32,3 +40,4 @@ doc['sig']={'alg':'ecdsa-p256-sha256','key':'sha256:'+hashlib.sha256(pub).hexdig
 os.makedirs(out,exist_ok=True); fn=f'{out}/{day}.json'
 open(fn,'w').write(json.dumps(doc,indent=1,sort_keys=True,ensure_ascii=False)+'\n')
 print(fn,hashlib.sha256(open(fn,'rb').read()).hexdigest(),'total',doc['views']['total'],'paths',len(keep),'folded',len(fold))
+if FROM_DATA: shutil.rmtree(vault,ignore_errors=True)

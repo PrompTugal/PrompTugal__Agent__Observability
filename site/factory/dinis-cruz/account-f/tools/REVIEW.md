@@ -34,6 +34,14 @@ The first drains of 12 Dec (00:48Z and 03:09Z, at Dinis's word, before security 
 obs_drain.py --no-public writes NOTHING to the public vault: no transform, no latest/, no day or hour files, no data/public.json, and no claims count (the claims sweep writes claims/daily.json to the public vault, so it is skipped too). Raw records go to the private vault and are marked processed as before. Tested 12 Dec 03:28Z against the live lanes (0 records waiting): the public vault's files were byte-identical before and after (a fingerprint of every file) and it stayed in sync with its remote. Not tested with records waiting. Until security passes a change to obs_lets.py, every drain of this agent uses --no-public.
 To do before anything new is published (security 03:30Z): a threshold of 5 on every public file; no per-minute traffic; links.json private, or only tags with 5 or more tabs; team rows only with each person's consent.
 
+## Daily files without publishing anything (added 12 Dec 2026, after v6b went live)
+With --no-public the drain makes no day.json, so the daily files are computed straight from the PRIVATE data vault:
+- tools/obs_daily.py --from-data <private data vault dir> <any> <day> <out> <key>: runs the same transform (obs_lets.transform) into a throwaway temporary folder, reads that day's day.json from it, writes the signed v1 file, deletes the folder. Nothing is written to any vault. Checked 12 Dec: the transform into a scratch folder gave the same totals as the public vault's day.json for all 30 days, and the 2 Dec file made this way has identical content (except the generated time and the signature) to the one made from the public vault.
+- tools/obs_daily_missing.py <data vault dir> <out> <key>: writes the file for every COMPLETED UTC day that has none; never the day in progress, never overwrites; prints each new file's sha256.
+- The files carry no time zone, language or location (a guard in obs_daily.py refuses otherwise); every listed row has at least 5 views.
+The transform step writes the private vault's state/ files (sessions.json, drains.json), as every drain does; those are private.
+So with --no-public the whole route is: obs_drain.py --no-public; obs_daily_missing.py. It needs no change to obs_lets.py.
+
 ## Diff of obs_drain.py against the old site's copy (6ae8e470)
 ```
 25c25
@@ -83,7 +91,7 @@ To do before anything new is published (security 03:30Z): a threshold of 5 on ev
 >     if not NO_PUBLIC: sweep_claims()
 ```
 
-## sha256 of every file (obs_drain.py changed with --no-public; the others as before)
+## sha256 of every file (this commit)
 ```
 d8d5fdcddf1952118782026e4d713e64a56c9402e21b685b8487814725fb0196  obs/claims_lib.py
 b2a0e5d886082af8b31ba7a0455162e7e08beca516ed44bd364a8b36ba3e2738  obs/claims_setup.py
@@ -93,10 +101,11 @@ b6780845a4ed1febd1234e65165d6d6d765af31b514e9d9fe7096cbe0fc7a284  obs/obs_drain.
 a01ee4d343f8d8b2448bde948116c0cb968c3aa9ad8a854ce4ed17ce7c5bd578  obs/obs_lets.py
 2ac2f073cebeb8b468d929817bc8f21b490880c19c8819edb690e1d4c14bf18b  obs/obs_setup.py
 c7f24eca559fc351ec90852762f53881f520fc53247fc332b3ab7eb841ed1a62  obs/pool_mint.py
+ebf804d20c1eedc7ee0b57aa6277f90bad7480bb8a4c3ae806e8ef642c9af6ad  obs/site_icons.mjs
 9d683fb738a1499c3a85aba748357dc43226237fa4e989bb86f2716000107139  obs/test_claims.py
 59d13108aed741915b83ade7abab4b6d2c58d5429474d790dafb28e29d1a2e7d  obs/test_lets.py
-ebf804d20c1eedc7ee0b57aa6277f90bad7480bb8a4c3ae806e8ef642c9af6ad  obs/site_icons.mjs
 7ae9b5027f808172eb67ad02749d447ead1d2be84393e747c5bb478988cf0137  obs_root/board/keys.json
-219e2576004c45575be59db87cde00a9f18a47c4c46e1eff7a86e29ea1cdabf5  obs_daily.py
+e13925174a20768d7d1685641a9b950e7612e5b86fabc980b9d2e7b515e4d5c1  obs_daily.py
+537aa61fea9508a2519ad2b3bcb84dde38dacbbb9748a576d302bd504cbf1459  obs_daily_missing.py
 5b7306e608aaf619985d7b98fab3b3762581db8359d28447b75908ae04a3dc16  obs_snapshot.py
 ```
