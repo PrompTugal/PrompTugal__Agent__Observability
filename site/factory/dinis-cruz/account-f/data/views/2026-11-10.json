@@ -1,0 +1,76 @@
+{
+ "classes": {
+  "crawlers": 324,
+  "readers": 453,
+  "synthetic": 353,
+  "team": 0
+ },
+ "day": "2026-11-10",
+ "generated": "2026-11-18T02:07Z",
+ "min_count": 5,
+ "sig": {
+  "alg": "ecdsa-p256-sha256",
+  "key": "sha256:ddef1697ba70aaf8",
+  "over": "canonical JSON of this file without sig (sorted keys, compact, UTF-8)",
+  "value": "MEUCIDTo3pfkc8SK/+Y8QjiSNCMFXdATClxgownmAie52pNpAiEA+uTCluZmwnvki6lvsOgeHW3mH7GbVu169Euz11NKEF0="
+ },
+ "source": "public vault 34jzubyc, 2026-11-10/day.json, drained by cl-6.observability",
+ "v": 1,
+ "views": {
+  "by_path": [
+   {
+    "path": "/",
+    "views": 223
+   },
+   {
+    "path": "/articles/red-wind-warning-lisbon-wednesday.html",
+    "views": 23
+   },
+   {
+    "path": "/articles/",
+    "views": 20
+   },
+   {
+    "path": "/companies/",
+    "views": 16
+   },
+   {
+    "path": "/events/",
+    "views": 14
+   },
+   {
+    "path": "/days/2026-11-10/",
+    "views": 10
+   },
+   {
+    "path": "/articles/glovo-restaurant-agents-getvocal.html",
+    "views": 8
+   },
+   {
+    "path": "/newsroom/observability/",
+    "views": 7
+   },
+   {
+    "path": "/people/",
+    "views": 7
+   },
+   {
+    "path": "/articles/venue-map.html",
+    "views": 5
+   }
+  ],
+  "by_referrer_host": [
+   {
+    "host": "www.google.com",
+    "views": 23
+   }
+  ],
+  "other": {
+   "path_views": 120,
+   "paths": 70,
+   "referrer_views": 7,
+   "referrers": 4
+  },
+  "total": 453
+ }
+}

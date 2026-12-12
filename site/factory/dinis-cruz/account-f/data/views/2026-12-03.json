@@ -1,0 +1,47 @@
+{
+ "classes": {
+  "crawlers": 38,
+  "readers": 94,
+  "synthetic": 244,
+  "team": 0
+ },
+ "day": "2026-12-03",
+ "generated": "2026-12-12T00:48Z",
+ "min_count": 5,
+ "sig": {
+  "alg": "ecdsa-p256-sha256",
+  "key": "sha256:ddef1697ba70aaf8",
+  "over": "canonical JSON of this file without sig (sorted keys, compact, UTF-8)",
+  "value": "MEQCIA4s5DOd37azyguI9KhaLSY2GGDq7Z72PLsT/3cBAHwVAiBKWsPH2jdZoHh3qiYX5r2Ub/z5JyTq2ISvmBXk19Pihg=="
+ },
+ "source": "public vault 34jzubyc, 2026-12-03/day.json, drained by cl-6.observability",
+ "v": 1,
+ "views": {
+  "by_path": [
+   {
+    "path": "/",
+    "views": 32
+   },
+   {
+    "path": "/articles/",
+    "views": 12
+   },
+   {
+    "path": "/articles/tiktok-for-you-dsa-preliminary-finding.html",
+    "views": 7
+   },
+   {
+    "path": "/graph/",
+    "views": 5
+   }
+  ],
+  "by_referrer_host": [],
+  "other": {
+   "path_views": 38,
+   "paths": 29,
+   "referrer_views": 7,
+   "referrers": 4
+  },
+  "total": 94
+ }
+}

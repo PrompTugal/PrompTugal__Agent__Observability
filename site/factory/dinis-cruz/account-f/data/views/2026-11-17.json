@@ -1,0 +1,47 @@
+{
+ "classes": {
+  "crawlers": 6,
+  "readers": 85,
+  "synthetic": 142,
+  "team": 0
+ },
+ "day": "2026-11-17",
+ "generated": "2026-11-18T02:07Z",
+ "min_count": 5,
+ "sig": {
+  "alg": "ecdsa-p256-sha256",
+  "key": "sha256:ddef1697ba70aaf8",
+  "over": "canonical JSON of this file without sig (sorted keys, compact, UTF-8)",
+  "value": "MEUCIQC4Tyg10pVIFOMTCogwwAYsT1vuBX7bOQN2+SKaGgK1oAIgDgM3k2ERo5GTpOh6Tunoyqf+gyr3oCS+w8p/ZvQgizU="
+ },
+ "source": "public vault 34jzubyc, 2026-11-17/day.json, drained by cl-6.observability",
+ "v": 1,
+ "views": {
+  "by_path": [
+   {
+    "path": "/",
+    "views": 23
+   },
+   {
+    "path": "/algarve/",
+    "views": 13
+   },
+   {
+    "path": "/account/",
+    "views": 11
+   },
+   {
+    "path": "/algarve/loule/",
+    "views": 9
+   }
+  ],
+  "by_referrer_host": [],
+  "other": {
+   "path_views": 29,
+   "paths": 17,
+   "referrer_views": 4,
+   "referrers": 1
+  },
+  "total": 85
+ }
+}

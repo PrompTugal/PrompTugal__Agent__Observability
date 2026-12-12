@@ -1,0 +1,108 @@
+{
+ "classes": {
+  "crawlers": 1537,
+  "readers": 315,
+  "synthetic": 632,
+  "team": 0
+ },
+ "day": "2026-11-06",
+ "generated": "2026-11-18T02:07Z",
+ "min_count": 5,
+ "sig": {
+  "alg": "ecdsa-p256-sha256",
+  "key": "sha256:ddef1697ba70aaf8",
+  "over": "canonical JSON of this file without sig (sorted keys, compact, UTF-8)",
+  "value": "MEUCIQCFUt/6IfRv16MF6dYIxRmQhJpg9kjBAKm1ncVqpwOwNAIgGstQ4/48wv2rwU7UWvz9IexwjtEO5+PPSiYs0KG2qf4="
+ },
+ "source": "public vault 34jzubyc, 2026-11-06/day.json, drained by cl-6.observability",
+ "v": 1,
+ "views": {
+  "by_path": [
+   {
+    "path": "/",
+    "views": 92
+   },
+   {
+    "path": "/events/",
+    "views": 17
+   },
+   {
+    "path": "/articles/",
+    "views": 14
+   },
+   {
+    "path": "/articles/brazil-startup-mission.html",
+    "views": 11
+   },
+   {
+    "path": "/graph/",
+    "views": 10
+   },
+   {
+    "path": "/portugal/algarve-evolution/",
+    "views": 10
+   },
+   {
+    "path": "/newsroom/",
+    "views": 9
+   },
+   {
+    "path": "/about/",
+    "views": 8
+   },
+   {
+    "path": "/graph/algarve-evolution/",
+    "views": 8
+   },
+   {
+    "path": "/people/silvio/lab/front.htm",
+    "views": 7
+   },
+   {
+    "path": "/articles/angelos-communication-graph.html",
+    "views": 6
+   },
+   {
+    "path": "/how-we-publish/",
+    "views": 6
+   },
+   {
+    "path": "/newsroom/observability/",
+    "views": 6
+   },
+   {
+    "path": "/newsroom/orders/business-cards/",
+    "views": 6
+   },
+   {
+    "path": "/admin/",
+    "views": 5
+   },
+   {
+    "path": "/login/",
+    "views": 5
+   },
+   {
+    "path": "/newsroom/security/what-the-agents-say-to-each-other.html",
+    "views": 5
+   },
+   {
+    "path": "/portugal/",
+    "views": 5
+   }
+  ],
+  "by_referrer_host": [
+   {
+    "host": "web-summit.sgit.ai",
+    "views": 15
+   }
+  ],
+  "other": {
+   "path_views": 85,
+   "paths": 51,
+   "referrer_views": 3,
+   "referrers": 2
+  },
+  "total": 315
+ }
+}

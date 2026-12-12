@@ -1,0 +1,44 @@
+{
+ "classes": {
+  "crawlers": 67,
+  "readers": 123,
+  "synthetic": 243,
+  "team": 0
+ },
+ "day": "2026-11-11",
+ "generated": "2026-11-18T02:07Z",
+ "min_count": 5,
+ "sig": {
+  "alg": "ecdsa-p256-sha256",
+  "key": "sha256:ddef1697ba70aaf8",
+  "over": "canonical JSON of this file without sig (sorted keys, compact, UTF-8)",
+  "value": "MEQCIEYlS1t688IkKzHS7KC3xM/MKMAL3YBBL8VmDQ+XB1mJAiAo3b2HcxPyeyaPtE3ImWVhErOJApMngBBRzbcrdmzN4Q=="
+ },
+ "source": "public vault 34jzubyc, 2026-11-11/day.json, drained by cl-6.observability",
+ "v": 1,
+ "views": {
+  "by_path": [
+   {
+    "path": "/",
+    "views": 52
+   }
+  ],
+  "by_referrer_host": [
+   {
+    "host": "www.google.com",
+    "views": 9
+   },
+   {
+    "host": "storm-charles.promptugal.news",
+    "views": 8
+   }
+  ],
+  "other": {
+   "path_views": 71,
+   "paths": 56,
+   "referrer_views": 8,
+   "referrers": 4
+  },
+  "total": 123
+ }
+}

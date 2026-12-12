@@ -1,0 +1,56 @@
+{
+ "classes": {
+  "crawlers": 489,
+  "readers": 107,
+  "synthetic": 322,
+  "team": 0
+ },
+ "day": "2026-11-08",
+ "generated": "2026-11-18T02:07Z",
+ "min_count": 5,
+ "sig": {
+  "alg": "ecdsa-p256-sha256",
+  "key": "sha256:ddef1697ba70aaf8",
+  "over": "canonical JSON of this file without sig (sorted keys, compact, UTF-8)",
+  "value": "MEUCIQDSSYT7awgQW8BQNf5bvNLbeLKZ/ATbyssiEyIHp8HBNgIgM05Ym5NEGxXT0J7cJOp2bYYQmO8jgAMnZuAin1j5K7M="
+ },
+ "source": "public vault 34jzubyc, 2026-11-08/day.json, drained by cl-6.observability",
+ "v": 1,
+ "views": {
+  "by_path": [
+   {
+    "path": "/",
+    "views": 19
+   },
+   {
+    "path": "/events/",
+    "views": 13
+   },
+   {
+    "path": "/articles/",
+    "views": 10
+   },
+   {
+    "path": "/companies/replit/",
+    "views": 8
+   },
+   {
+    "path": "/articles/five-ai-builders-to-know.html",
+    "views": 6
+   }
+  ],
+  "by_referrer_host": [
+   {
+    "host": "www.google.com",
+    "views": 5
+   }
+  ],
+  "other": {
+   "path_views": 51,
+   "paths": 34,
+   "referrer_views": 11,
+   "referrers": 7
+  },
+  "total": 107
+ }
+}

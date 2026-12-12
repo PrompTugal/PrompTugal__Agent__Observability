@@ -12,7 +12,7 @@
   "alg": "ecdsa-p256-sha256",
   "key": "sha256:ddef1697ba70aaf8",
   "over": "canonical JSON of this file without sig (sorted keys, compact, UTF-8)",
-  "value": "MEQCIHiJJLK4yq9Zv3w8F77wFz+XEKskyPe2Qz0P4yHOJVLSAiAFUBz4rSuX/qpAVGTkN8ZiFDHCvMURTTnqGgEvU5/yig=="
+  "value": "MEYCIQCMG5vtjHtcvuCUHvYO5vZUGaRnXaD++4XIp5mX0jLvRwIhALNz2Lb5xF+G+efBARb5Y1I/FEcjs7ZajM26THYcyuXf"
  },
  "source": "public vault 34jzubyc, 2026-12-02/day.json, drained by cl-6.observability",
  "v": 1,

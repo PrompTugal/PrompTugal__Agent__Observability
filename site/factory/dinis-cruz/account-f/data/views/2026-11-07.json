@@ -1,0 +1,64 @@
+{
+ "classes": {
+  "crawlers": 336,
+  "readers": 143,
+  "synthetic": 859,
+  "team": 0
+ },
+ "day": "2026-11-07",
+ "generated": "2026-11-18T02:07Z",
+ "min_count": 5,
+ "sig": {
+  "alg": "ecdsa-p256-sha256",
+  "key": "sha256:ddef1697ba70aaf8",
+  "over": "canonical JSON of this file without sig (sorted keys, compact, UTF-8)",
+  "value": "MEUCIB1O3UmgCaomkuLVlD0xr1XXS/f31mR6BJfYt0BqfN6iAiEA30ugmQtOqmcFBZopHjrXNose4c1bDpfjuw/8AqsaBeg="
+ },
+ "source": "public vault 34jzubyc, 2026-11-07/day.json, drained by cl-6.observability",
+ "v": 1,
+ "views": {
+  "by_path": [
+   {
+    "path": "/",
+    "views": 35
+   },
+   {
+    "path": "/events/",
+    "views": 9
+   },
+   {
+    "path": "/investors/",
+    "views": 8
+   },
+   {
+    "path": "/people/paul-jenkinson/",
+    "views": 7
+   },
+   {
+    "path": "/articles/",
+    "views": 6
+   },
+   {
+    "path": "/articles/agent-setup-guide.html",
+    "views": 5
+   },
+   {
+    "path": "/investors/decks/",
+    "views": 5
+   }
+  ],
+  "by_referrer_host": [
+   {
+    "host": "www.linkedin.com",
+    "views": 6
+   }
+  ],
+  "other": {
+   "path_views": 68,
+   "paths": 47,
+   "referrer_views": 3,
+   "referrers": 2
+  },
+  "total": 143
+ }
+}

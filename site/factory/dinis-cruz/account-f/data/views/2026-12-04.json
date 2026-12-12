@@ -1,0 +1,30 @@
+{
+ "classes": {
+  "crawlers": 0,
+  "readers": 1,
+  "synthetic": 0,
+  "team": 0
+ },
+ "day": "2026-12-04",
+ "generated": "2026-12-12T00:48Z",
+ "min_count": 5,
+ "sig": {
+  "alg": "ecdsa-p256-sha256",
+  "key": "sha256:ddef1697ba70aaf8",
+  "over": "canonical JSON of this file without sig (sorted keys, compact, UTF-8)",
+  "value": "MEQCIG3Tf3rnE/01fEXJ/tvSiRScyNS4AJIois6/HQpBy/XwAiAwZMhmEcd2NImCR6xM6XQE3jBUp7Gw3TrHU7JAjZhy9w=="
+ },
+ "source": "public vault 34jzubyc, 2026-12-04/day.json, drained by cl-6.observability",
+ "v": 1,
+ "views": {
+  "by_path": [],
+  "by_referrer_host": [],
+  "other": {
+   "path_views": 1,
+   "paths": 1,
+   "referrer_views": 0,
+   "referrers": 0
+  },
+  "total": 1
+ }
+}
