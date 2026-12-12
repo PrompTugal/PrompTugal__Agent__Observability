@@ -1,9 +1,9 @@
 diff --git a/build/assets/obs/obs.js b/build/assets/obs/obs.js
 new file mode 100644
-index 0000000..cd5b701
+index 0000000..076f996
 --- /dev/null
 +++ b/build/assets/obs/obs.js
-@@ -0,0 +1,178 @@
+@@ -0,0 +1,182 @@
 +// PrompTugal.news's page views and reads (observability@PrompTugal.dinis, 6 November 2026, at Dinis Cruz's word:
 +// "replicate what we have on web-summit.sgit.ai"). The team site's sender (its assets/obs-dinis.js, by
 +// observability@web-summit.dinis, after Jose's assets/telemetry.js and the observability pack), into this site's own
@@ -12,12 +12,15 @@ index 0000000..cd5b701
 +//   read  the first time the tab is hidden or closed: seconds the page was visible and the deepest scroll (percent).
 +// Each says: the page, the referring site (host only), the time to the minute, the site version, a random id that
 +// ends with the tab, the screen size class, the browser's language and time zone, an automation class if a bot
-+// declares itself, and the country, from the browser's own time zone through a fixed table (no network call; the
-+// ipapi.co and ipwho.is lookup was removed at Dinis's word, 19 November 2026, about 03:15 UTC). No IP address, no cookie, no user-agent
++// declares itself, and the place: the city and the country. Only after the reader has agreed (the footer notice; "No", Do Not Track and
++// Global Privacy Control send nothing), the browser asks ONE lookup service named in obs.json `geo` (ipapi.co), once per tab; that service
++// sees the reader's IP address, which is never read from its answer, never sent and never stored here. Only the city and the country are
++// read from the answer (never the IP, region or position), validated (a two-letter country code, plain-text city); if the lookup fails or
++// is not valid, the country comes from the browser's own time zone through a fixed table, with no network call. No cookie, no user-agent
 +// string, no browser fingerprint. Sealed here to the drain key (sgit hybrid
 +// envelope v2: RSA-OAEP-SHA256 + AES-256-GCM) and written to a write-only append lane; on 507 (a lane full) the next.
 +// Do Not Track, Global Privacy Control and the footer's Pause switch stop it. Never blocks, never shows an error.
-+// The drain (newsroom/tools/obs/obs_drain.py) publishes counts only; the report is /newsroom/observability/.
++// The drain publishes counts only, at or above a minimum of 5. What is counted is on /privacy/.
 +(() => {
 +    'use strict'
 +    try {
@@ -34,7 +37,7 @@ index 0000000..cd5b701
 +        const footer = () => {
 +            const row = document.querySelector('footer .row p.small') || document.querySelector('footer .row'); if (!row || row.querySelector('.obs-note')) return
 +            const s = document.createElement('span'); s.className = 'obs-note'
-+            const a = document.createElement('a'); a.href = base + '../../newsroom/observability/index.html'; a.textContent = 'what is counted'
++            const a = document.createElement('a'); a.href = new URL('../../privacy/', new URL(base, location.href)).href; a.textContent = 'what is counted'
 +            if (dnt) { s.append(' · Page views: off (Do Not Track or Global Privacy Control is on). ', a); row.appendChild(s); return }
 +            const btn = (label, fn) => { const x = document.createElement('button'); x.type = 'button'; x.style.cssText = 'font:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;color:inherit'; x.textContent = label; x.onclick = fn; return x }
 +            const t = document.createTextNode('')
@@ -107,8 +110,9 @@ index 0000000..cd5b701
 +                    if (r.ok) {
 +                        const j = await r.json()
 +                        if (!(j.success === false || j.error)) {
-+                            const g = { country: String(j.country_name || j.country || '').slice(0, 60), country_code: String(j.country_code || '').slice(0, 2).toUpperCase(), region: '', city: String(j.city || '').slice(0, 60) }
-+                            if (g.country_code) { SS.set('geo', JSON.stringify(g)); return g }
++                            // validated: a two-letter code A to Z or nothing; city and country name as plain text (letters, marks, space, . ' -), 60 at most
++                            const cc = String(j.country_code || '').toUpperCase(), plain = v => String(v || '').replace(/[^\p{L}\p{M} .'-]/gu, '').slice(0, 60)
++                            if (/^[A-Z]{2}$/.test(cc)) { const g = { country: plain(j.country_name || j.country), country_code: cc, region: '', city: plain(j.city) }; SS.set('geo', JSON.stringify(g)); return g }
 +                        }
 +                    }
 +                } catch { }
@@ -714,7 +718,7 @@ index 0000000..5c10eb9
 + }
 +}
 diff --git a/build/build.mjs b/build/build.mjs
-index 5e75c61..26c890f 100644
+index 87fd9c3..947d94c 100644
 --- a/build/build.mjs
 +++ b/build/build.mjs
 @@ -190,6 +190,13 @@ for (const f of ['promptugal-wordmark-light.svg', 'promptugal-wordmark-dark.svg'
@@ -732,25 +736,28 @@ index 5e75c61..26c890f 100644
  const homeRecent = [...portuguese].sort(byNews).slice(0, 8);
  const homeLatest = !thisWeek.stories.length;
 diff --git a/build/check.mjs b/build/check.mjs
-index e7a267b..3767ba7 100644
+index e7a267b..5e95c10 100644
 --- a/build/check.mjs
 +++ b/build/check.mjs
-@@ -32,6 +32,8 @@ const fail = [];
+@@ -32,6 +32,9 @@ const fail = [];
  const MAX_MS = 120_000, HOME_MAX = 100 * 1024;
  // The one exception to "no script, no third party": the showreel on the home (Dinis, via cl-6.homepage, 3 Dec).
  // Exactly this inline script (by sha256), exactly this frame origin, exactly this outbound link, on index.html only.
-+const OBS_JS_SHA256 = '71302ab4ef7d6ac452129053a33bd2bf46d9f7be116a30ce5082994af3a3a63f';   // build/assets/obs/obs.js, byte for byte (cl-6.observability, 12 Dec 2026)
++const OBS_JS_SHA256 = 'f8362e421df94f2221f9d94e84e6f23c98e44f9789f5026db2aa767e777fa00d';   // build/assets/obs/obs.js, byte for byte (cl-6.observability, 12 Dec 2026)
++const OBS_JSON_SHA256 = '00ae76e4cb6594ebf4fbd32e6648c6f585aaa5b68e88400496746e115296298c';   // build/assets/obs/obs.json: the vault recipient key and the one lookup host (cl-6.security, 12 Dec 2026)
 +const OBS_TAG = /<script src="(?:\.\/|(?:\.\.\/)*)assets\/obs\/obs\.js" defer><\/script>\n?/g;
  const SHOWREEL_SCRIPT_SHA256 = 'f3ef3d336f8f058f778832b0cc1e6e33ec730bf07f01a722da5aaff1bf7f9da6';
  const SHOWREEL_FRAME = 'https://www.youtube-nocookie.com/embed/7il8pK2gzaw?rel=0';
  const SHOWREEL_LINK = 'https://www.youtube.com/watch?v=7il8pK2gzaw';
-@@ -142,13 +144,18 @@ const target = (f, href, baseHref) => {
+@@ -142,13 +145,20 @@ const target = (f, href, baseHref) => {
    return p;
  };
  const isExternal = (h) => /^[a-z][a-z0-9+.-]*:/i.test(h) || h.startsWith('//');
 +// The beacon is served byte for byte (pinned above); a changed obs.js needs cl-6.security's pass and a new pin.
 +{ const b = join(out, 'assets', 'obs', 'obs.js');
 +  if (!existsSync(b) || createHash('sha256').update(readFileSync(b)).digest('hex') !== OBS_JS_SHA256) fail.push('assets/obs/obs.js is missing or is not the pinned beacon'); }
++{ const b = join(out, 'assets', 'obs', 'obs.json');
++  if (!existsSync(b) || createHash('sha256').update(readFileSync(b)).digest('hex') !== OBS_JSON_SHA256) fail.push('assets/obs/obs.json is missing or is not the pinned beacon configuration'); }
  const links = new Map();
  for (const f of htmlFiles) {
    const t = text.get(f);
@@ -765,7 +772,7 @@ index e7a267b..3767ba7 100644
    if (f === 'index.html') {
      // Home v3 has no script; the showreel handler, if it comes back, is the only one allowed.
      const ok = scriptTags === 0 || scriptTags === 1 && scripts.length === 1 && scripts[0][1].trim() === '' && createHash('sha256').update(scripts[0][2], 'utf8').digest('hex') === SHOWREEL_SCRIPT_SHA256
-@@ -162,7 +169,9 @@ for (const f of htmlFiles) {
+@@ -162,7 +172,9 @@ for (const f of htmlFiles) {
      if (!/default-src 'none'/.test(c)) fail.push(`${f}: CSP does not start from default-src 'none'`);
      const frames = (/frame-src ([^;]*)/.exec(c) || [])[1];
      if (frames && !(f === 'index.html' && frames.trim() === 'https://www.youtube-nocookie.com')) fail.push(`${f}: CSP frame-src ${frames}`);
@@ -777,7 +784,7 @@ index e7a267b..3767ba7 100644
    if (/<iframe\b|<embed\b|<object\b/i.test(t)) fail.push(`${f} embeds a third party`);
    for (const [, tag, url] of t.matchAll(/<(img|link|source|video|audio)\b[^>]*?\b(?:src|href)="([^"]*)"/gi)) if (isExternal(url)) fail.push(`${f}: ${tag} loads ${url}`);
 diff --git a/build/render.mjs b/build/render.mjs
-index 0072e1d..1fdaddb 100644
+index 0072e1d..0ed73d3 100644
 --- a/build/render.mjs
 +++ b/build/render.mjs
 @@ -30,7 +30,8 @@ const b64sha = (t) => createHash('sha256').update(t, 'utf8').digest('base64');
@@ -808,12 +815,12 @@ index 0072e1d..1fdaddb 100644
  export const privacy = () => `<article class="prose"><h1>Privacy</h1>
 -<p class="standfirst">This site sets no cookies, runs no trackers and loads no third-party scripts, fonts or images.</p>
 -<p>It is served by GitHub Pages, which keeps its own server logs; we collect nothing beyond those.</p>
-+<p class="standfirst">This site sets no cookies, stores no IP addresses and loads no third-party scripts, fonts or images. If you agree, it counts page views anonymously, and the counts are public. To find your city and country, your browser asks a lookup service that sees your IP address (see below).</p>
++<p class="standfirst">This site sets no cookies, stores no IP addresses and loads no third-party scripts, fonts or images. If you agree, it counts page views, and the counts are public. To find your city and country, your browser asks a lookup service that sees your IP address (see below).</p>
 +<p>It is served by GitHub Pages, which keeps its own server logs.</p>
 +<h2 class="sec">What is counted</h2>
 +<p>A small script of our own counts visits. For each page it records: the page, the referring site (its host only), the time to the minute, the site version, a random number that ends when you close the tab, the screen size class, the browser's language and time zone, your city and country, and how long the page was read. It sets no cookie, stores no IP address and no user-agent string, and does not fingerprint your browser.</p>
 +<p>Nothing is counted until you agree: the first time, a notice in the footer asks, and your answer is kept on your device. To find your city and country, your browser then asks ipapi.co, once per tab. ipapi.co receives your IP address and has its own policy; we never read or keep the IP address in its answer, and we keep only the city and the country (not the region or your position). If the lookup fails, the country comes from your browser's time zone. The lookup is not made on pages that take your details. You can stop counting at any time with the footer's Pause or Stop counting me switches.</p>
-+<p>It is switched off if your browser sends Do Not Track or Global Privacy Control, and there are Pause and Stop switches in the footer of every page. The records are sealed in your browser and written to an encrypted vault, from which only counts are published,, as open data.</p>
++<p>It is switched off if your browser sends Do Not Track or Global Privacy Control, and there are Pause and Stop switches in the footer of every page. The records are sealed in your browser and written to an encrypted vault. Only counts at or above a minimum of 5 are published, as open data.</p>
  <p>One exception, and only if you choose it: the showreel on the home page. Nothing is loaded from YouTube until you tap Play. Then the player loads from YouTube's privacy-enhanced service, youtube-nocookie.com, and that player itself contacts other Google services (for example for its images and fonts). From that moment Google's own privacy policy applies to what it collects.</p>
  <p>Links under References lead to other websites, which have their own policies.</p>
  <h2 class="sec">Credits</h2>

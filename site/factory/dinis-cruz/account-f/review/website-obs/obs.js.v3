@@ -6,12 +6,15 @@
 //   read  the first time the tab is hidden or closed: seconds the page was visible and the deepest scroll (percent).
 // Each says: the page, the referring site (host only), the time to the minute, the site version, a random id that
 // ends with the tab, the screen size class, the browser's language and time zone, an automation class if a bot
-// declares itself, and the country, from the browser's own time zone through a fixed table (no network call; the
-// ipapi.co and ipwho.is lookup was removed at Dinis's word, 19 November 2026, about 03:15 UTC). No IP address, no cookie, no user-agent
+// declares itself, and the place: the city and the country. Only after the reader has agreed (the footer notice; "No", Do Not Track and
+// Global Privacy Control send nothing), the browser asks ONE lookup service named in obs.json `geo` (ipapi.co), once per tab; that service
+// sees the reader's IP address, which is never read from its answer, never sent and never stored here. Only the city and the country are
+// read from the answer (never the IP, region or position), validated (a two-letter country code, plain-text city); if the lookup fails or
+// is not valid, the country comes from the browser's own time zone through a fixed table, with no network call. No cookie, no user-agent
 // string, no browser fingerprint. Sealed here to the drain key (sgit hybrid
 // envelope v2: RSA-OAEP-SHA256 + AES-256-GCM) and written to a write-only append lane; on 507 (a lane full) the next.
 // Do Not Track, Global Privacy Control and the footer's Pause switch stop it. Never blocks, never shows an error.
-// The drain (newsroom/tools/obs/obs_drain.py) publishes counts only; the report is /newsroom/observability/.
+// The drain publishes counts only, at or above a minimum of 5. What is counted is on /privacy/.
 (() => {
     'use strict'
     try {
@@ -28,7 +31,7 @@
         const footer = () => {
             const row = document.querySelector('footer .row p.small') || document.querySelector('footer .row'); if (!row || row.querySelector('.obs-note')) return
             const s = document.createElement('span'); s.className = 'obs-note'
-            const a = document.createElement('a'); a.href = base + '../../newsroom/observability/index.html'; a.textContent = 'what is counted'
+            const a = document.createElement('a'); a.href = new URL('../../privacy/', new URL(base, location.href)).href; a.textContent = 'what is counted'
             if (dnt) { s.append(' · Page views: off (Do Not Track or Global Privacy Control is on). ', a); row.appendChild(s); return }
             const btn = (label, fn) => { const x = document.createElement('button'); x.type = 'button'; x.style.cssText = 'font:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;color:inherit'; x.textContent = label; x.onclick = fn; return x }
             const t = document.createTextNode('')
@@ -101,8 +104,9 @@
                     if (r.ok) {
                         const j = await r.json()
                         if (!(j.success === false || j.error)) {
-                            const g = { country: String(j.country_name || j.country || '').slice(0, 60), country_code: String(j.country_code || '').slice(0, 2).toUpperCase(), region: '', city: String(j.city || '').slice(0, 60) }
-                            if (g.country_code) { SS.set('geo', JSON.stringify(g)); return g }
+                            // validated: a two-letter code A to Z or nothing; city and country name as plain text (letters, marks, space, . ' -), 60 at most
+                            const cc = String(j.country_code || '').toUpperCase(), plain = v => String(v || '').replace(/[^\p{L}\p{M} .'-]/gu, '').slice(0, 60)
+                            if (/^[A-Z]{2}$/.test(cc)) { const g = { country: plain(j.country_name || j.country), country_code: cc, region: '', city: plain(j.city) }; SS.set('geo', JSON.stringify(g)); return g }
                         }
                     }
                 } catch { }

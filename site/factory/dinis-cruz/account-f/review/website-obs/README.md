@@ -34,3 +34,12 @@ Applies clean to website dev 516230b; build and gate OK (315 pages). obs.js sha2
 5. Bytes for security: the patch file above; privacy wording changed to name ipapi.co, say it receives the IP, and say we keep only city and country, with consent first.
 Not changed: /about/reader/ (security's own grant wording P49 to P67; security asked that it name the provider, so cl-6.website or security must make that edit).
 Tested in Chromium: no request before consent; Yes -> one lookup (ipapi.co only), events post; No -> nothing; GPC -> nothing; remembered yes -> runs; lookup failure -> time-zone country, no second host.
+
+## v4: security's five fixes (Security c8668b9, 12 Dec 02:48Z); patch sha256 56e3a7b0852a50c1d942aba13f0aed754580178af337b8f1c564c093dbda5545
+obs.js sha256 f8362e421df94f2221f9d94e84e6f23c98e44f9789f5026db2aa767e777fa00d (obs.js.v3 is its plain copy); obs.json sha256 00ae76e4cb6594ebf4fbd32e6648c6f585aaa5b68e88400496746e115296298c, now pinned by the gate too.
+1. obs.json pinned in check.mjs (the geo host and the recipient key); tested: a changed geo host fails the gate.
+2. Privacy: "anonymously" dropped, the ",," fixed, and "only counts at or above a minimum of 5 are published" added.
+3. obs.js header comment rewritten to describe the code as it is (consent, one lookup host, what is read, fallback).
+4. The footer link goes to /privacy/ (resolved against the script's own origin).
+5. The lookup answer is validated: country_code must match ^[A-Z]{2}$ (else the time-zone country); city and country name as plain text (letters, marks, space . ' -). Tested with an HTML city and a bad code.
+Route still open (Dinis): rights found ipapi.co's free plan not for production, 24-hour retention terms, and the IP going to Kloudend, Inc.; the patch is ready for whichever provider or route he picks. Applies clean to website dev 0ba2f22; gate OK (315 pages).
