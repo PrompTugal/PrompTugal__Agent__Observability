@@ -20,7 +20,7 @@ keep=[(p,n) for p,n in paths if n>=MIN]; fold=[(p,n) for p,n in paths if 0<n<MIN
 refs=sorted(((h,n) for h,n in d['referrers']),key=lambda x:(-x[1],x[0]))
 rkeep=[(h,n) for h,n in refs if n>=MIN]; rfold=[(h,n) for h,n in refs if n<MIN]
 t=d['totals']
-doc={'v':1,'day':day,'generated':d['computed'],'source':'public vault 34jzubyc, '+day+'/day.json, drained by cl-6.observability',
+doc={'v':1,'day':day,'generated':d['computed'],'source':('computed from the private data vault by cl-6.observability (obs_daily.py --from-data); no public vault' if FROM_DATA else 'public vault 34jzubyc, '+day+'/day.json, drained by cl-6.observability'),
  'min_count':MIN,
  'views':{'total':t['readers']['views'],
           'by_path':[{'path':p,'views':n} for p,n in keep],
