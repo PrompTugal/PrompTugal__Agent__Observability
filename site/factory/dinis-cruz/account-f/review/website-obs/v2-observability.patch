@@ -697,10 +697,10 @@ index 0000000..5c10eb9
 + }
 +}
 diff --git a/build/build.mjs b/build/build.mjs
-index 8ccbe00..212d843 100644
+index 5e75c61..26c890f 100644
 --- a/build/build.mjs
 +++ b/build/build.mjs
-@@ -189,6 +189,13 @@ for (const f of ['promptugal-wordmark-light.svg', 'promptugal-wordmark-dark.svg'
+@@ -190,6 +190,13 @@ for (const f of ['promptugal-wordmark-light.svg', 'promptugal-wordmark-dark.svg'
    copyFileSync(join(root, 'build', 'assets', 'brand', f), join(out, 'assets', 'brand', f));
    files.push(`assets/brand/${f}`);
  }
@@ -714,19 +714,11 @@ index 8ccbe00..212d843 100644
  const portuguese = ready.filter((s) => !isIntl(s));
  const homeRecent = [...portuguese].sort(byNews).slice(0, 8);
  const homeLatest = !thisWeek.stories.length;
-@@ -244,6 +251,7 @@ html('regions/index.html', 1, 'Regions | PrompTugal.news', R.regions(regionList,
- html('about/index.html', 1, 'About | PrompTugal.news', R.about(lock.stories), '', 'about');
- html('about/reader/index.html', 2, 'About our reader | PrompTugal.news', R.aboutReader(), '', 'about');
- html('privacy/index.html', 1, 'Privacy | PrompTugal.news', R.privacy());
-+html('observability/index.html', 1, 'Statistics | PrompTugal.news', R.observability(JSON.parse(readFileSync(join(root, 'build', 'data', 'obs-stats.json'), 'utf8'))));
- // Sources and coverage: from the pinned data only. A story counts in every region and town it lists; publishers are
- // the names of its linked references, leaving out our own data records.
- const newestOf = (list) => list.reduce((m, s) => (newsKey(s) > m ? newsKey(s) : m), '') || null;
 diff --git a/build/check.mjs b/build/check.mjs
-index d4e855a..0156436 100644
+index e7a267b..e7b883a 100644
 --- a/build/check.mjs
 +++ b/build/check.mjs
-@@ -31,6 +31,8 @@ const fail = [];
+@@ -32,6 +32,8 @@ const fail = [];
  const MAX_MS = 120_000, HOME_MAX = 100 * 1024;
  // The one exception to "no script, no third party": the showreel on the home (Dinis, via cl-6.homepage, 3 Dec).
  // Exactly this inline script (by sha256), exactly this frame origin, exactly this outbound link, on index.html only.
@@ -735,7 +727,7 @@ index d4e855a..0156436 100644
  const SHOWREEL_SCRIPT_SHA256 = 'f3ef3d336f8f058f778832b0cc1e6e33ec730bf07f01a722da5aaff1bf7f9da6';
  const SHOWREEL_FRAME = 'https://www.youtube-nocookie.com/embed/7il8pK2gzaw?rel=0';
  const SHOWREEL_LINK = 'https://www.youtube.com/watch?v=7il8pK2gzaw';
-@@ -129,13 +131,18 @@ const target = (f, href, baseHref) => {
+@@ -142,13 +144,18 @@ const target = (f, href, baseHref) => {
    return p;
  };
  const isExternal = (h) => /^[a-z][a-z0-9+.-]*:/i.test(h) || h.startsWith('//');
@@ -754,352 +746,21 @@ index d4e855a..0156436 100644
 +  const scripts = [...tNo.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
 +  const scriptTags = (tNo.match(/<script\b/gi) || []).length;
    if (f === 'index.html') {
-     const ok = scriptTags === 1 && scripts.length === 1 && scripts[0][1].trim() === '' && createHash('sha256').update(scripts[0][2], 'utf8').digest('hex') === SHOWREEL_SCRIPT_SHA256
-       && [...scripts[0][2].matchAll(/https?:\/\/[^'"\s]+/g)].every((x) => x[0] === SHOWREEL_FRAME);
-@@ -148,7 +155,9 @@ for (const f of htmlFiles) {
+     // Home v3 has no script; the showreel handler, if it comes back, is the only one allowed.
+     const ok = scriptTags === 0 || scriptTags === 1 && scripts.length === 1 && scripts[0][1].trim() === '' && createHash('sha256').update(scripts[0][2], 'utf8').digest('hex') === SHOWREEL_SCRIPT_SHA256
+@@ -162,7 +169,9 @@ for (const f of htmlFiles) {
      if (!/default-src 'none'/.test(c)) fail.push(`${f}: CSP does not start from default-src 'none'`);
      const frames = (/frame-src ([^;]*)/.exec(c) || [])[1];
      if (frames && !(f === 'index.html' && frames.trim() === 'https://www.youtube-nocookie.com')) fail.push(`${f}: CSP frame-src ${frames}`);
 -    if (/script-src/.test(c) && f !== 'index.html') fail.push(`${f}: CSP allows scripts`);
 +    const ss = (/script-src ([^;]*)/.exec(c) || [])[1] || '';
-+    if (f === 'index.html' ? !/^'self' 'sha256-[A-Za-z0-9+\/=]+'$/.test(ss.trim()) : ss.trim() !== "'self'") fail.push(`${f}: CSP script-src is not 'self'${f === 'index.html' ? ' plus the showreel hash' : ''}`);
++    if (f === 'index.html' ? !/^'self'( 'sha256-[A-Za-z0-9+\/=]+')?$/.test(ss.trim()) : ss.trim() !== "'self'") fail.push(`${f}: CSP script-src is not 'self'${f === 'index.html' ? ' (plus the showreel hash when the home has its script)' : ''}`);
 +    if ((/connect-src ([^;]*)/.exec(c) || [])[1]?.trim() !== "'self' https://dev.send.sgraph.ai https://ipapi.co https://ipwho.is") fail.push(`${f}: CSP connect-src is not exactly 'self', the vault host and the two place-lookup hosts`);
    }
    if (/<iframe\b|<embed\b|<object\b/i.test(t)) fail.push(`${f} embeds a third party`);
    for (const [, tag, url] of t.matchAll(/<(img|link|source|video|audio)\b[^>]*?\b(?:src|href)="([^"]*)"/gi)) if (isExternal(url)) fail.push(`${f}: ${tag} loads ${url}`);
-diff --git a/build/data/obs-stats.json b/build/data/obs-stats.json
-new file mode 100644
-index 0000000..c111242
---- /dev/null
-+++ b/build/data/obs-stats.json
-@@ -0,0 +1,325 @@
-+{
-+ "days": [
-+  [
-+   "2026-11-06",
-+   {
-+    "crawlers": 1537,
-+    "readers": 315,
-+    "synthetic": 632,
-+    "team": 0
-+   }
-+  ],
-+  [
-+   "2026-11-07",
-+   {
-+    "crawlers": 336,
-+    "readers": 143,
-+    "synthetic": 859,
-+    "team": 0
-+   }
-+  ],
-+  [
-+   "2026-11-08",
-+   {
-+    "crawlers": 489,
-+    "readers": 107,
-+    "synthetic": 322,
-+    "team": 0
-+   }
-+  ],
-+  [
-+   "2026-11-09",
-+   {
-+    "crawlers": 17,
-+    "readers": 95,
-+    "synthetic": 575,
-+    "team": 0
-+   }
-+  ],
-+  [
-+   "2026-11-10",
-+   {
-+    "crawlers": 324,
-+    "readers": 453,
-+    "synthetic": 353,
-+    "team": 0
-+   }
-+  ],
-+  [
-+   "2026-11-11",
-+   {
-+    "crawlers": 67,
-+    "readers": 123,
-+    "synthetic": 243,
-+    "team": 0
-+   }
-+  ],
-+  [
-+   "2026-11-12",
-+   {
-+    "crawlers": 183,
-+    "readers": 134,
-+    "synthetic": 141,
-+    "team": 0
-+   }
-+  ],
-+  [
-+   "2026-11-13",
-+   {
-+    "crawlers": 11,
-+    "readers": 50,
-+    "synthetic": 93,
-+    "team": 0
-+   }
-+  ],
-+  [
-+   "2026-11-14",
-+   {
-+    "crawlers": 54,
-+    "readers": 32,
-+    "synthetic": 110,
-+    "team": 0
-+   }
-+  ],
-+  [
-+   "2026-11-15",
-+   {
-+    "crawlers": 27,
-+    "readers": 50,
-+    "synthetic": 393,
-+    "team": 0
-+   }
-+  ],
-+  [
-+   "2026-11-16",
-+   {
-+    "crawlers": 19,
-+    "readers": 125,
-+    "synthetic": 991,
-+    "team": 0
-+   }
-+  ],
-+  [
-+   "2026-11-17",
-+   {
-+    "crawlers": 6,
-+    "readers": 85,
-+    "synthetic": 142,
-+    "team": 0
-+   }
-+  ],
-+  [
-+   "2026-11-18",
-+   {
-+    "crawlers": 7,
-+    "readers": 31,
-+    "synthetic": 132,
-+    "team": 0
-+   }
-+  ],
-+  [
-+   "2026-11-19",
-+   {
-+    "crawlers": 7,
-+    "readers": 17,
-+    "synthetic": 151,
-+    "team": 0
-+   }
-+  ],
-+  [
-+   "2026-11-20",
-+   {
-+    "crawlers": 10,
-+    "readers": 11,
-+    "synthetic": 54,
-+    "team": 0
-+   }
-+  ],
-+  [
-+   "2026-11-21",
-+   {
-+    "crawlers": 21,
-+    "readers": 6,
-+    "synthetic": 25,
-+    "team": 0
-+   }
-+  ],
-+  [
-+   "2026-11-22",
-+   {
-+    "crawlers": 4,
-+    "readers": 12,
-+    "synthetic": 13,
-+    "team": 0
-+   }
-+  ],
-+  [
-+   "2026-11-23",
-+   {
-+    "crawlers": 16,
-+    "readers": 37,
-+    "synthetic": 50,
-+    "team": 0
-+   }
-+  ],
-+  [
-+   "2026-11-24",
-+   {
-+    "crawlers": 48,
-+    "readers": 20,
-+    "synthetic": 14,
-+    "team": 0
-+   }
-+  ],
-+  [
-+   "2026-11-25",
-+   {
-+    "crawlers": 114,
-+    "readers": 13,
-+    "synthetic": 12,
-+    "team": 0
-+   }
-+  ],
-+  [
-+   "2026-11-26",
-+   {
-+    "crawlers": 48,
-+    "readers": 154,
-+    "synthetic": 247,
-+    "team": 0
-+   }
-+  ],
-+  [
-+   "2026-11-27",
-+   {
-+    "crawlers": 33,
-+    "readers": 104,
-+    "synthetic": 224,
-+    "team": 0
-+   }
-+  ],
-+  [
-+   "2026-11-28",
-+   {
-+    "crawlers": 28,
-+    "readers": 54,
-+    "synthetic": 164,
-+    "team": 0
-+   }
-+  ],
-+  [
-+   "2026-11-29",
-+   {
-+    "crawlers": 33,
-+    "readers": 144,
-+    "synthetic": 109,
-+    "team": 0
-+   }
-+  ],
-+  [
-+   "2026-11-30",
-+   {
-+    "crawlers": 75,
-+    "readers": 27,
-+    "synthetic": 60,
-+    "team": 0
-+   }
-+  ],
-+  [
-+   "2026-12-01",
-+   {
-+    "crawlers": 51,
-+    "readers": 117,
-+    "synthetic": 104,
-+    "team": 0
-+   }
-+  ],
-+  [
-+   "2026-12-02",
-+   {
-+    "crawlers": 59,
-+    "readers": 547,
-+    "synthetic": 140,
-+    "team": 0
-+   }
-+  ],
-+  [
-+   "2026-12-03",
-+   {
-+    "crawlers": 38,
-+    "readers": 94,
-+    "synthetic": 244,
-+    "team": 0
-+   }
-+  ],
-+  [
-+   "2026-12-04",
-+   {
-+    "crawlers": 0,
-+    "readers": 1,
-+    "synthetic": 0,
-+    "team": 0
-+   }
-+  ]
-+ ],
-+ "generated": "2026-12-12T00:50Z",
-+ "sites": [
-+  {
-+   "class": "web",
-+   "first": "2026-11-06T00:00Z",
-+   "last": "2026-12-04T22:35Z",
-+   "reads": 3395,
-+   "site": "promptugal.news",
-+   "tabs": 6611,
-+   "views": {
-+    "crawlers": 3658,
-+    "readers": 3094,
-+    "synthetic": 4555,
-+    "team": 0
-+   }
-+  },
-+  {
-+   "class": "network",
-+   "first": "2026-11-18T10:33Z",
-+   "last": "2026-11-18T10:33Z",
-+   "reads": 0,
-+   "site": "civic.promptugal.news",
-+   "tabs": 1,
-+   "views": {
-+    "crawlers": 0,
-+    "readers": 0,
-+    "synthetic": 1,
-+    "team": 0
-+   }
-+  }
-+ ],
-+ "source": "public vault 34jzubyc, latest/summary.json and latest/sites.json, drained by cl-6.observability",
-+ "test": {
-+  "reads": 1073,
-+  "sites": 84,
-+  "views": 2052
-+ },
-+ "totals": {
-+  "crawlers": {
-+   "reads": 329,
-+   "tabs": 778,
-+   "views": 3662
-+  },
-+  "readers": {
-+   "reads": 1676,
-+   "tabs": 2218,
-+   "views": 3101
-+  },
-+  "synthetic": {
-+   "reads": 2463,
-+   "tabs": 5132,
-+   "views": 6597
-+  },
-+  "team": {
-+   "reads": 0,
-+   "tabs": 0,
-+   "views": 0
-+  }
-+ },
-+ "v": 1
-+}
 diff --git a/build/render.mjs b/build/render.mjs
-index a116f79..b39559d 100644
+index 0072e1d..70ca323 100644
 --- a/build/render.mjs
 +++ b/build/render.mjs
 @@ -30,7 +30,8 @@ const b64sha = (t) => createHash('sha256').update(t, 'utf8').digest('base64');
@@ -1112,43 +773,21 @@ index a116f79..b39559d 100644
  ].join('; ');
  
  // Page frame (design v3.4, design/pages): the same masthead and footer on every page. The nav marks the current
-@@ -63,8 +64,9 @@ ${mast || `<header class="mast"><a class="brand" href="${up || './'}">PrompTugal
+@@ -63,9 +64,10 @@ ${mast || `<header class="mast"><a class="brand" href="${up || './'}">PrompTugal
  ${body}
  </main>
  <footer class="foot"><p>PrompTugal.news writes every story in its own words from official sources; each story ends with its references.</p>
--<p><a href="${up}about/">About</a> · <a href="${up}sources/">Sources and coverage</a> · <a href="${up}privacy/">Privacy</a> · <a href="${up}feed.json">Feed</a></p></footer>
-+<div class="row"><p class="small"><a href="${up}about/">About</a> · <a href="${up}sources/">Sources and coverage</a> · <a href="${up}privacy/">Privacy</a> · <a href="${up}observability/">Statistics</a> · <a href="${up}feed.json">Feed</a></p></div></footer>
+-<p><a href="${up}about/">About</a> · <a href="${up}sources/">Sources and coverage</a> · <a href="${up}privacy/">Privacy</a> · <a href="${up}feed.json">Feed</a></p>
++<div class="row"><p class="small"><a href="${up}about/">About</a> · <a href="${up}sources/">Sources and coverage</a> · <a href="${up}privacy/">Privacy</a> · <a href="${up}feed.json">Feed</a></p></div>
+ ${CONTACT_FOOT}</footer>
  </div>
 +<script src="${up}assets/obs/obs.js" defer></script>
  ${script ? `<script>${script}</script>\n` : ''}</body>
  </html>
  `;
-@@ -597,9 +599,35 @@ ${rows}</tbody></table>
- <p class="meta">How each data source is collected and mapped: <a href="${DATA_SOURCE_MAP}">Source map on PrompTugal.news Data</a></p>${robotsLine ? `\n<p class="meta" id="robots">${esc(robotsLine)}</p>` : ''}${keysLink ? '\n<p class="meta">Who signs our work: <a href="../keys/">our agents’ public keys</a></p>' : ''}`;
+@@ -686,8 +688,12 @@ ${rows}</tbody></table>
  }
  
-+// The public statistics (cl-6.observability, 12 Dec 2026): the counts the drain publishes, as a snapshot in
-+// build/data/obs-stats.json, refreshed at each drain. Counts only; no script; every figure is the vault's own.
-+const N = (n) => Number(n || 0).toLocaleString('en-GB');
-+const CLS = [['readers', 'Readers'], ['crawlers', 'Crawlers and bots'], ['synthetic', 'Synthetic (test traffic)'], ['team', 'Team']];
-+export const observability = (s) => `<article class="prose"><h1>Statistics</h1>
-+<p class="standfirst">How many people read PrompTugal.news. Counts only: no cookie, no IP address, no one identified. Updated at each drain; this snapshot is from ${esc(s.generated)} UTC.</p>
-+<h2 class="sec">All sites</h2>
-+<table><thead><tr><th>Who</th><th>Page views</th><th>Tabs</th><th>Reads</th></tr></thead><tbody>
-+${CLS.map(([k, l]) => `<tr><td>${l}</td><td>${N(s.totals[k]?.views)}</td><td>${N(s.totals[k]?.tabs)}</td><td>${N(s.totals[k]?.reads)}</td></tr>`).join('\n')}
-+</tbody></table>
-+<p>A view is a page load. A tab is one visit, from opening a page to closing the tab. A read is a page read for a while. Crawlers and bots declare themselves; synthetic is our own testing, kept visible on purpose.</p>
-+<h2 class="sec">By site</h2>
-+<table><thead><tr><th>Site</th><th>Kind</th><th>Reader views</th><th>Reads</th><th>First</th><th>Last</th></tr></thead><tbody>
-+${s.sites.map((r) => `<tr><td>${esc(r.site)}</td><td>${esc(r.class)}</td><td>${N(r.views.readers)}</td><td>${N(r.reads)}</td><td>${esc(r.first.slice(0, 10))}</td><td>${esc(r.last.slice(0, 10))}</td></tr>`).join('\n')}
-+</tbody></table>
-+<p>Test builds (${N(s.test.sites)} local addresses) added ${N(s.test.views)} views and ${N(s.test.reads)} reads; they are kept out of the table.</p>
-+<h2 class="sec">By day (page views)</h2>
-+<table><thead><tr><th>Day</th><th>Readers</th><th>Crawlers</th><th>Synthetic</th></tr></thead><tbody>
-+${s.days.slice(-30).reverse().map(([d, c]) => `<tr><td>${esc(d)}</td><td>${N(c.readers)}</td><td>${N(c.crawlers)}</td><td>${N(c.synthetic)}</td></tr>`).join('\n')}
-+</tbody></table>
-+<p>Source: ${esc(s.source)}. The figures are published as open data by the PrompTugal observability agent.</p></article>`;
-+
  export const privacy = () => `<article class="prose"><h1>Privacy</h1>
 -<p class="standfirst">This site sets no cookies, runs no trackers and loads no third-party scripts, fonts or images.</p>
 -<p>It is served by GitHub Pages, which keeps its own server logs; we collect nothing beyond those.</p>
@@ -1157,7 +796,7 @@ index a116f79..b39559d 100644
 +<h2 class="sec">What is counted</h2>
 +<p>A small script of our own counts visits. For each page it records: the page, the referring site (its host only), the time to the minute, the site version, a random number that ends when you close the tab, the screen size class, the browser's language and time zone, your country, region and town (and the town's position, rounded to about 10 km), and how long the page was read. It sets no cookie, stores no IP address and no user-agent string, and does not fingerprint your browser.</p>
 +<p>To find your country and town, your browser asks one of two lookup services, ipapi.co or ipwho.is, once per tab. Those services see your IP address and have their own policies; we never read or keep the IP address in their answer. If the lookup fails, the country comes from your browser's time zone. The lookup is not made on pages that take your details.</p>
-+<p>It is switched off if your browser sends Do Not Track or Global Privacy Control, and there is a Pause switch in the footer of every page. The records are sealed in your browser and written to an encrypted vault, from which only counts are published, on the <a href="../observability/">statistics page</a>, as open data.</p>
++<p>It is switched off if your browser sends Do Not Track or Global Privacy Control, and there is a Pause switch in the footer of every page. The records are sealed in your browser and written to an encrypted vault, from which only counts are published,, as open data.</p>
  <p>One exception, and only if you choose it: the showreel on the home page. Nothing is loaded from YouTube until you tap Play. Then the player loads from YouTube's privacy-enhanced service, youtube-nocookie.com, and that player itself contacts other Google services (for example for its images and fonts). From that moment Google's own privacy policy applies to what it collects.</p>
  <p>Links under References lead to other websites, which have their own policies.</p>
  <h2 class="sec">Credits</h2>

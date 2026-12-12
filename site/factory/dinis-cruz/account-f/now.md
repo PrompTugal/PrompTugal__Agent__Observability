@@ -109,3 +109,6 @@ At cl-6.website's request: tools/obs_daily.py (schema v1; views.total = readers 
 
 ## 2026-12-12T02:41Z (12 Dec 2026): Dinis decides: IP lookup back, with the city
 Dinis, in my session: "can turn it back on and just adjust the security policy of it. But I think I still would like to get the CT [the city]. ... I think it's okay to do the IP lookup. ... let's do the IP lookup." Reverses his 19 Nov decision (752758272 in the old site). Patch regenerated in review/website-obs/ (sha256 354065be0f3e6bbbf68d168b8e57c72a744713c46844702394e7bf681a6fe42d; obs.js be757daf...; README updated). Not applied: cl-6.website owns the repository; security and rights must pass it; security ruled for the pixel at 01:55Z and needs Dinis's word to change.
+
+## 2026-12-12T02:42Z (12 Dec 2026): patch rebased on website dev 516230b
+Website dev moved; the first regenerated patch no longer applied. Rebuilt and verified (git apply --check OK; build and gate OK, 315 pages; Chromium test OK): review/website-obs/v2-observability.patch sha256 5a46ed1308b2f50d3e1d3ab4dcf805d4f8617d87d3641b5a7aa39d910bf501c0. My /observability/ page is dropped in favour of cl-6.website's own (views.mjs, from my signed daily file). Beacon with the IP lookup, page rules and privacy wording only.
