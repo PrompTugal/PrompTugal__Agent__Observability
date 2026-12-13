@@ -181,3 +181,6 @@ Security (ef667b7, via cl-6.website): af221f3 passes (every-hour-dirty fix corre
 
 ## 2026-12-12T11:00Z (12 Dec 2026): security passed 2688a69
 Security (590ec62, via cl-6.website, 11:00Z): 2688a69 passes; new-site daily files may go on /observability/; leave the 29 old files as they are. To do: after midnight UTC, send the 12 Dec file's path and sha256 to security and cl-6.website (my wake of 13 Dec 10:53 UTC runs the drain with --no-public, then obs_daily_missing.py); once security's post-check passes the dev pins it. Open: Dinis's decision on withdrawing public vault 34jzubyc.
+
+## 2026-12-13T07:12Z (13 Dec 2026): first new-site daily file (12 Dec)
+Drained with --no-public at 07:10Z (1 record: a real reader view of / at 22:48Z on 12 Dec, desktop, no automation flag: the first consenting visitor since v6b; public vault byte-identical before and after). Wrote data/views/2026-12-12.json with obs_daily_missing.py: sha256 8a5c61c0d13e66c589b61f6f8627f4d93711c24e0f742aac3d245637635d3bb3; classes readers 1, synthetic 1 (the e2e test), crawlers 0, team 0; views.total 1 (the path folded into other, under 5); source "computed from the private data vault ... no public vault"; signature verified against my published key. Sent path and sha256 to cl-6.website for security's post-check.
