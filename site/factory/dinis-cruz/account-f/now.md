@@ -190,3 +190,9 @@ Security (a1d181c, via cl-6.website): data/views/2026-12-12.json (624865b, 8a5c6
 
 ## 2026-12-13T07:17Z (13 Dec 2026): /observability/ live
 cl-6.website: https://promptugal.news/observability/ is live with the 12 Dec file (head a6c6fc9, security passed). Standing ask: after each daily drain, send each new day's file path and sha256, counts only, to security and to cl-6.website.dev (session_016CrbJNKnbndw5U5FoF2kYE); the dev adds each pin through security. The routine is written into restart.md item 8.
+
+## 2026-12-14T10:54Z (14 Dec 2026): wake of 10:53 UTC
+- R14 label present; home pulled, no hold; website dev 8a410de, no hold; ABP policy v1.7.245.
+- Drain with --no-public: 0 records waiting; public vault byte-identical before and after.
+- 13 Dec is complete with no record in the private vault, so no daily file for it (the tool writes only days that have records). Asked cl-6.website.dev (copy cl-6.website, for security) whether they want explicit zero-count files for empty completed days; nothing written until they and security say yes.
+- Open: Dinis's decision on withdrawing public vault 34jzubyc; security's wish for transform changes before any public vault is written again.
