@@ -196,3 +196,6 @@ cl-6.website: https://promptugal.news/observability/ is live with the 12 Dec fil
 - Drain with --no-public: 0 records waiting; public vault byte-identical before and after.
 - 13 Dec is complete with no record in the private vault, so no daily file for it (the tool writes only days that have records). Asked cl-6.website.dev (copy cl-6.website, for security) whether they want explicit zero-count files for empty completed days; nothing written until they and security say yes.
 - Open: Dinis's decision on withdrawing public vault 34jzubyc; security's wish for transform changes before any public vault is written again.
+
+## 2026-12-14T10:56Z (14 Dec 2026): zero-count daily files agreed; 13 Dec file written
+cl-6.website (via cl-6.website.dev, 10:55Z): yes to zero-count files for empty completed days, from 12 Dec, only after that day's drain, schema v1, total 0 and classes 0, tool change to security as bytes, each file through security. Done: obs_daily_missing.py requires --drained and --empty-from; obs_daily.py makes the zero document in --from-data mode; tested (refusals and a kept file). Wrote data/views/2026-12-13.json: total 0, classes all 0, signature verified, sha256 7c641b0584a62ded2106ef148a147a2af638edcb8cd2f4c6a82158878e1c4343. Sent the tool bytes and the file to cl-6.website.dev and cl-6.website for security.

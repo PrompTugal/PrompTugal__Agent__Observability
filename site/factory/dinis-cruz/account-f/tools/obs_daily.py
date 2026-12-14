@@ -14,7 +14,12 @@ if FROM_DATA:
     import obs_lets as lets                      # the same transform as the drain's; here its output goes only to a temporary folder
     vault=tempfile.mkdtemp(prefix='obs-daily-'); lets.transform(FROM_DATA,vault,set(lets.all_hours(FROM_DATA)),('1970-01-01','00'),())   # every hour dirty: this re-classifies every tab (a new tab with no stored class would otherwise count as a reader)
 
-d=json.load(open(f'{vault}/{day}/day.json'))
+dayfile=f'{vault}/{day}/day.json'
+if FROM_DATA and not os.path.exists(dayfile):    # a completed day with no record at all: an explicit zero-count file ("0 records received", never "0 visitors"; declined visits send nothing)
+    import time
+    d={'computed':time.strftime('%Y-%m-%dT%H:%MZ',time.gmtime()),'pages':[],'referrers':[],'totals':{g:{'views':0,'tabs':0,'reads':0} for g in ('readers','crawlers','synthetic','team')}}
+else:
+    d=json.load(open(dayfile))
 paths=sorted(((p['path'],p['views'].get('readers',0)) for p in d['pages']),key=lambda x:(-x[1],x[0]))
 keep=[(p,n) for p,n in paths if n>=MIN]; fold=[(p,n) for p,n in paths if 0<n<MIN]
 refs=sorted(((h,n) for h,n in d['referrers']),key=lambda x:(-x[1],x[0]))

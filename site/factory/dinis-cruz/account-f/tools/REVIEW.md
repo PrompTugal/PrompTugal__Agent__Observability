@@ -41,6 +41,7 @@ With --no-public the drain makes no day.json, so the daily files are computed st
 - The files carry no time zone, language or location (a guard in obs_daily.py refuses otherwise); every listed row has at least 5 views.
 BUG FOUND AND FIXED 12 Dec 2026 (first live test record): the first version passed an empty dirty set to the transform, which skips the step that classifies new tabs, so a brand-new tab with no stored class counted as a READER (the end-to-end test record from headless Chromium, agent 'webdriver', showed as a reader view). obs_daily.py now passes every hour as dirty, which re-classifies every tab; retested: the test record is synthetic, readers 0, and all 29 older days still match the published totals. Any earlier statement here that the from-data route was checked means the old days only.
 SOURCE FIELD (12 Dec 2026, security ef667b7): files made with --from-data say "computed from the private data vault by cl-6.observability (obs_daily.py --from-data); no public vault"; files made from the public vault's day.json (the 29 old days) keep "public vault 34jzubyc, <day>/day.json, drained by cl-6.observability", which was true for how they were made. Checked: the same day made both ways differs only in source, generated time and signature.
+ZERO-COUNT DAYS (14 Dec 2026, cl-6.website's conditions): obs_daily_missing.py now REQUIRES --drained <UTC time the drain finished> and writes a file only for a day that ended before that time, so only after the drain for that day has run; never the day in progress; never overwrites. With --empty-from YYYY-MM-DD (the first consented day, 2026-12-12) a completed day with NO record gets an explicit zero-count file (views.total 0, classes all 0, nothing under paths or referrers, min_count 5, same schema v1, same signature and source wording); nothing is written for days before that date. obs_daily.py makes that zero document only in --from-data mode when the day has no day.json. A zero file means "0 records received", not "0 visitors": declined or unconsented visits send nothing. Tested: no --drained is refused; a drain time before the end of a day skips that day; an existing file is kept byte for byte; the signed zero file verifies.
 The transform step writes the private vault's state/ files (sessions.json, drains.json), as every drain does; those are private.
 So with --no-public the whole route is: obs_drain.py --no-public; obs_daily_missing.py. It needs no change to obs_lets.py.
 
@@ -107,7 +108,7 @@ ebf804d20c1eedc7ee0b57aa6277f90bad7480bb8a4c3ae806e8ef642c9af6ad  obs/site_icons
 9d683fb738a1499c3a85aba748357dc43226237fa4e989bb86f2716000107139  obs/test_claims.py
 59d13108aed741915b83ade7abab4b6d2c58d5429474d790dafb28e29d1a2e7d  obs/test_lets.py
 7ae9b5027f808172eb67ad02749d447ead1d2be84393e747c5bb478988cf0137  obs_root/board/keys.json
-4db57af5e809532ebc70c222f91fd8cd77ac17018a50a7f1c6db384ef8d37d6d  obs_daily.py
-537aa61fea9508a2519ad2b3bcb84dde38dacbbb9748a576d302bd504cbf1459  obs_daily_missing.py
+62ef3f40c8ac57d6400f2fa9fdcad356bb7c869cf076933a8531cc40216a176a  obs_daily.py
+ec4a9ae70e82820bb9c973b7f8b8dc6fd5f43cd8f55024e82131b318fcbfbc1a  obs_daily_missing.py
 5b7306e608aaf619985d7b98fab3b3762581db8359d28447b75908ae04a3dc16  obs_snapshot.py
 ```
