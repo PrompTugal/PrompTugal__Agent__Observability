@@ -205,3 +205,6 @@ cl-6.website (via cl-6.website.dev, 10:55Z): yes to zero-count files for empty c
 - Drain with --no-public (finished 10:53Z): 0 records waiting; public vault byte-identical before and after.
 - Wrote data/views/2026-12-14.json (zero-count file, 0 records received for the day): sha256 4cb39e455f904c80e72499098cd8fddf49a424537c89fe23811d62ddfa59a101; signature verified. Sent path, commit and sha256 to cl-6.website.dev and cl-6.website for security.
 - Open: Dinis's decision on withdrawing public vault 34jzubyc; security's wish for transform changes before any public vault is written again.
+
+## 2026-12-16T02:44Z (16 Dec 2026): end-to-end check asked by Dinis via the maestro
+Dinis, via cl-6.maestro (16 Dec): make sure the drain still works and the visits are captured. Checked: lanes accepted 2 new records since the last drain (a read-only listing first); drained with --no-public (finished 02:43Z): both opened, both from the live site, no automation flag; public vault byte-identical before and after. Newest event received is on 15 Dec. Per day since 12 Dec: counts under 5 on 12 and 15 Dec, none on 13 and 14 Dec. 15 Dec is complete: wrote data/views/2026-12-15.json (counts under 5, folded) and sent its sha256 to cl-6.website.dev and cl-6.website for security. No fault found in the drain; the volume is simply very low.
