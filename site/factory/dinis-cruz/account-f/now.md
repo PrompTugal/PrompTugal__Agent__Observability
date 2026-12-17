@@ -211,3 +211,9 @@ Dinis, via cl-6.maestro (16 Dec): make sure the drain still works and the visits
 
 ## 2026-12-16T02:45Z (16 Dec 2026): security's question on the empty days (7ea7da4, via the maestro)
 Is 0 on 13 and 14 Dec "no consenting visitor" or "capture failing"? Answer given to the maestro: evidence says no consenting visitor. Capture was proved on both sides (12 Dec and 15 Dec); the beacon bytes on the live site are the pinned ones (obs.js 7c105b5a, obs.json b149e12f), unchanged since v6b; no later website commit touches the beacon files and the tag is still in the page template; the build gate requires the tag on every normal page; every drain ended with 0 waiting. Cannot be proved for those two days (no visit counter exists apart from the vault; No sends nothing). Caveat: the old beacon counted about a hundred reader views on an ordinary early-December day, the new one counts under 5 a day, so consent (a footer notice) is probably the bottleneck. Offered a daily synthetic test record as a positive control, to go to security as bytes first. Changed nothing.
+
+## 2026-12-17T10:54Z (17 Dec 2026): wake of 10:53 UTC
+- R14 label present; home pulled, no hold; website dev 29a980e, no hold; ABP policy v1.7.246.
+- Drain with --no-public (finished 10:54Z): 0 records waiting; public vault byte-identical before and after.
+- Wrote data/views/2026-12-16.json (zero-count file, 0 records received for the day): sha256 8cd0d0eea08811fc639fc57c61e777f1c9c07b6a5212fb2be25819c6fe590ec1; signature verified. Sent to cl-6.website.dev and cl-6.website for security.
+- Open: Dinis's decision on withdrawing public vault 34jzubyc; security's wish for transform changes before any public vault is written again; whether 15 Dec has been pinned (not told yet).
