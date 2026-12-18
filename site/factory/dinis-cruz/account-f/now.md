@@ -217,3 +217,9 @@ Is 0 on 13 and 14 Dec "no consenting visitor" or "capture failing"? Answer given
 - Drain with --no-public (finished 10:54Z): 0 records waiting; public vault byte-identical before and after.
 - Wrote data/views/2026-12-16.json (zero-count file, 0 records received for the day): sha256 8cd0d0eea08811fc639fc57c61e777f1c9c07b6a5212fb2be25819c6fe590ec1; signature verified. Sent to cl-6.website.dev and cl-6.website for security.
 - Open: Dinis's decision on withdrawing public vault 34jzubyc; security's wish for transform changes before any public vault is written again; whether 15 Dec has been pinned (not told yet).
+
+## 2026-12-18T10:54Z (18 Dec 2026): wake of 10:53 UTC
+- R14 label present; home pulled, no hold; website dev dba930a, no hold; ABP policy v1.7.246.
+- Drain with --no-public (finished 10:54Z): 0 records waiting; public vault byte-identical before and after.
+- Wrote data/views/2026-12-17.json (zero-count file, 0 records received for the day): sha256 36f8143618fab6579d1287fda4a026156929b8f85e7cfdde099a28794cc56dd1; signature verified. Sent to cl-6.website.dev and cl-6.website for security.
+- Open: Dinis's decision on withdrawing public vault 34jzubyc; security's wish for transform changes before any public vault is written again.
