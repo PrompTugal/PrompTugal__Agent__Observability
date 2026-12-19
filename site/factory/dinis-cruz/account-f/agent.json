@@ -20,7 +20,7 @@
     "cl-6.dev, after cl-6.security and Dinis's word: replace the shared-key observability@PrompTugal.dinis entry in board/keys.json (not mine)",
     "cl-6.abp: grant gaps used at Dinis's word (~/.sg-send/, /root/vaults/, pip, vault host); and the board/keys.json entry for this session's key in the old site repository"
   ],
-  "updated": "2026-12-18T10:54Z",
+  "updated": "2026-12-19T10:55Z",
   "stale": [
     "reader counts, votes, per-place stats, sites view and datacentre correlation in the public vault (last drain on record 17 Nov; unknown since)",
     "/api/v1/places/<id>/stats.json returns 404 (not built)"
@@ -53,8 +53,8 @@
     "trigger": "trig_01NrMuyVf5bNj64192n5HoRY (moves to the successor)"
   },
   "last_wake": {
-    "at": "2026-12-18T10:54Z",
-    "result": "drain --no-public: 0 records; wrote the zero-count file for 17 Dec; no hold"
+    "at": "2026-12-19T10:55Z",
+    "result": "drain --no-public: 1 automation-flagged record (day in progress); wrote the zero-count file for 18 Dec; no hold"
   },
   "admin_site": {
     "state": "design and data model v0 written",
