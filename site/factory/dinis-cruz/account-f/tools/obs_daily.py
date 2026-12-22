@@ -3,11 +3,15 @@
   python3 -I obs_daily.py [--from-data <private data vault dir>] <public vault clone dir, or any dir with --from-data> <day> <out dir> <signing key PEM>
 views.total counts readers only: crawlers, synthetic (test) and team traffic are reported apart in classes and never in total.
 A path or referrer host with fewer than 5 reader views in the day folds into 'other'. Signed with the agent's own P-256 key
-(ECDSA, SHA-256) over the canonical JSON of the file without 'sig' (sorted keys, compact separators, UTF-8)."""
+(ECDSA, SHA-256) over the canonical JSON of the file without 'sig' (sorted keys, compact separators, UTF-8).
+--v2 (security, 22 Dec 2026): no count from 1 to 4 is written; see small_counts() below. Without --v2 the file is v1, and a file
+that would hold such a count is refused (exit code 3), not written."""
 import json,sys,subprocess,base64,hashlib,os,tempfile,shutil
 args=sys.argv[1:]; FROM_DATA=None
 if '--from-data' in args:                       # compute from the PRIVATE data vault into a throwaway folder: nothing is written to the public vault
     i=args.index('--from-data'); FROM_DATA=args[i+1]; del args[i:i+2]
+V2='--v2' in args
+if V2: args.remove('--v2')
 vault,day,out,key=args[:4]; MIN=5
 if FROM_DATA:
     sys.dont_write_bytecode=True; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'obs'))
@@ -35,6 +39,25 @@ doc={'v':1,'day':day,'generated':d['computed'],'source':('computed from the priv
 # cl-6.rights (12 Dec 2026, 03:07Z): daily files may publish country only, never the time-zone name or the browser language. This tool
 # never reads those fields; this guard refuses to write a file whose shape or text says otherwise.
 import re
+def mask(n): return 'under 5' if 0<n<MIN else n
+def small_counts(doc):
+    v=doc['views']; o=v['other']; c=doc['classes']
+    all_counts=[v['total'],*c.values(),*o.values(),*[p['views'] for p in v['by_path']],*[h['views'] for h in v['by_referrer_host']]]
+    return any(0<n<MIN for n in all_counts)
+if V2:
+    v=doc['views']; o=v['other']; listed=sum(p['views'] for p in v['by_path']); total=v['total']
+    assert total==listed+o['path_views'], 'total is not listed plus folded pages: an exact figure could give a hidden one away'
+    if total>=MIN and 0<o['path_views']<MIN:
+        total='at least %d'%listed
+        if sum(h['views'] for h in v['by_referrer_host'])+o['referrer_views']>listed:
+            v['by_referrer_host']=[]; o['referrers']=o['referrer_views']='not shown'
+    else: total=mask(total)
+    v['total']=total
+    v['other']={k:(n if n=='not shown' else mask(n)) for k,n in o.items()}
+    doc['classes']={k:(total if k=='readers' else mask(n)) for k,n in doc['classes'].items()}
+    doc['v']=2
+elif small_counts(doc):
+    print(day,'held: a v1 file would hold a count under 5'); sys.exit(3)
 assert set(doc)=={'v','day','generated','source','min_count','views','classes'}, 'unexpected top-level field'
 assert not re.search(r'time ?zone|"tz"|lang(uage)?|\b(Europe|America|Asia|Africa|Atlantic|Pacific)/[A-Z]',json.dumps(doc),re.I), 'a time zone or language must not be published'
 canon=json.dumps(doc,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()

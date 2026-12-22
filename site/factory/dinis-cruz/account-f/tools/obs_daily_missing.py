@@ -12,6 +12,8 @@ def opt(name):
         i=a.index(name); v=a[i+1]; del a[i:i+2]; return v
     return None
 drained=opt('--drained'); empty_from=opt('--empty-from')
+v2=['--v2'] if '--v2' in a else []
+if v2: a.remove('--v2')
 if not drained: sys.exit('refused: --drained <UTC time the drain finished> is required (a day is written only after the drain for that day has run)')
 data,out,key=a[:3]
 here=os.path.dirname(os.path.abspath(__file__)); sys.dont_write_bytecode=True; sys.path.insert(0,os.path.join(here,'obs'))
@@ -34,4 +36,5 @@ for d in sorted(cand):
     todo.append(d)
 print('days with records:',len(have),'| completed days to write:',todo or 'none')
 for d in todo:
-    subprocess.run([sys.executable,'-I',os.path.join(here,'obs_daily.py'),'--from-data',data,'-',d,out,key],check=True)
+    r=subprocess.run([sys.executable,'-I',os.path.join(here,'obs_daily.py'),'--from-data',data,*v2,'-',d,out,key])
+    if r.returncode not in (0,3): sys.exit(r.returncode)
