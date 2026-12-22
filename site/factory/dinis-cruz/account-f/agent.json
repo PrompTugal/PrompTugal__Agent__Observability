@@ -53,8 +53,8 @@
     "trigger": "trig_01NrMuyVf5bNj64192n5HoRY (moves to the successor)"
   },
   "last_wake": {
-    "at": "2026-12-21T10:54Z",
-    "result": "drain --no-public: 1 automation-flagged record (day in progress); wrote the zero-count file for 20 Dec; no hold"
+    "at": "2026-12-22T10:56Z",
+    "result": "drain --no-public: 1 record (day in progress, under 5); wrote the zero-count file for 21 Dec; no hold"
   },
   "admin_site": {
     "state": "design and data model v0 written",

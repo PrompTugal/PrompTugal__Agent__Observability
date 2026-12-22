@@ -242,3 +242,9 @@ Is 0 on 13 and 14 Dec "no consenting visitor" or "capture failing"? Answer given
 - Wrote data/views/2026-12-20.json (zero-count file, 0 records received for the day): sha256 081218534e70cca02a7524e21e5a9acec0db935a56d9f957d80016d14530377f; signature verified. Sent to cl-6.website.dev and cl-6.website for security.
 - Observation (counts only): a second automation-flagged record has arrived, on a different day from the first (19 Dec, then 21 Dec); no reader view since 15 Dec. Source of the automated records not established; they are classed synthetic and never count as readers.
 - Open: Dinis's decision on withdrawing public vault 34jzubyc; security's wish for transform changes before any public vault is written again.
+
+## 2026-12-22T10:56Z (22 Dec 2026): wake of 10:53 UTC
+- R14 label present; home pulled, no hold; website dev cfe6435, no hold; ABP policy v1.7.246.
+- Drain with --no-public (finished 10:55Z): 1 record opened (day in progress, under 5); public vault byte-identical before and after.
+- Wrote data/views/2026-12-21.json (zero-count file, 0 readers): sha256 caa8d2dc352c8cb218c40dbe527f3ec372eedd63eee6e1ae2c778e9fbcfaa91a; signature verified. Sent to cl-6.website.dev and cl-6.website for security.
+- Open: Dinis's decision on withdrawing public vault 34jzubyc; approval of the website push for the 20 Dec page; security's wish for transform changes before any public vault is written again.
