@@ -248,3 +248,7 @@ Is 0 on 13 and 14 Dec "no consenting visitor" or "capture failing"? Answer given
 - Drain with --no-public (finished 10:55Z): 1 record opened (day in progress, under 5); public vault byte-identical before and after.
 - Wrote data/views/2026-12-21.json (zero-count file, 0 readers): sha256 caa8d2dc352c8cb218c40dbe527f3ec372eedd63eee6e1ae2c778e9fbcfaa91a; signature verified. Sent to cl-6.website.dev and cl-6.website for security.
 - Open: Dinis's decision on withdrawing public vault 34jzubyc; approval of the website push for the 20 Dec page; security's wish for transform changes before any public vault is written again.
+
+## 2026-12-22 (later): small counts in daily files
+- v2 format ("under 5") accepted by security; tool updated (4051afa). Test over all days in a scratch folder: every v2 file written, no small count in any; "at least" and "not shown" checked on made-up data.
+- Correction: 31 of the 39 published files hold a small count, not 6 as first reported (the first check missed the "other" sums). Published files untouched, waiting on Dinis.
