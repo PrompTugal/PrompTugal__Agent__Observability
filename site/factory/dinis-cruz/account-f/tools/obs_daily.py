@@ -67,5 +67,5 @@ pub=subprocess.check_output(['openssl','pkey','-in',key,'-pubout','-outform','DE
 doc['sig']={'alg':'ecdsa-p256-sha256','key':'sha256:'+hashlib.sha256(pub).hexdigest()[:16],'over':'canonical JSON of this file without sig (sorted keys, compact, UTF-8)','value':base64.b64encode(sig).decode()}
 os.makedirs(out,exist_ok=True); fn=f'{out}/{day}.json'
 open(fn,'w').write(json.dumps(doc,indent=1,sort_keys=True,ensure_ascii=False)+'\n')
-print(fn,hashlib.sha256(open(fn,'rb').read()).hexdigest(),'total',doc['views']['total'],'paths',len(keep),'folded',len(fold))
+print(fn,hashlib.sha256(open(fn,'rb').read()).hexdigest(),'total',doc['views']['total'],'paths',mask(len(keep)),'folded',mask(len(fold)))
 if FROM_DATA: shutil.rmtree(vault,ignore_errors=True)
