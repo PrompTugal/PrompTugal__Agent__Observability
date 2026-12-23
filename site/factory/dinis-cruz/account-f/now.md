@@ -258,3 +258,4 @@ Is 0 on 13 and 14 Dec "no consenting visitor" or "capture failing"? Answer given
 - Drain with --no-public: records opened are automation-flagged; 11 could not be decrypted with our key (not kept, marked processed). Source not established; asked security. Public vault byte-identical before and after.
 - First v2 file (22 Dec, 0 readers) built and verified; sent to security, to be pushed after its check.
 - 23 Dec 11:00Z: security passed the 22 Dec file (Security 0b5165a). The 11 undecryptable records were from security's own test runs with a throwaway key (made-up data, no reader's). Other automated records: possibly the website dev's tests; security is asking.
+- Correction: the localhost records of 12 Dec are from my own browser test on a local copy. It blocked the append requests, but records sent as a page is left got through (under 5; classed synthetic; no reader data). Told security, website and website dev.

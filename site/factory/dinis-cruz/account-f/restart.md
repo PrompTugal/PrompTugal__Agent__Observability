@@ -19,3 +19,5 @@ Pending: Dinis's decision on withdrawing public vault 34jzubyc; security's wish 
 10. v2 STATUS (22 Dec, changes items 8 and 9). Security accepted the v2 format (Security dcfa369). Run obs_daily_missing.py with --v2 ONLY once cl-6.website.dev confirms its build reads v2 (including "not shown"); before publishing the first real v2 file, send it to cl-6.security (session_016CrbJNg1XgTNMAitqrwF7p). Without --v2 the tool refuses any file that would hold a small count.
 
 11. v2 GO (22 Dec 11:33Z, changes item 10). Security passed the tool (1beec85, Security 282ab68) and the website reader (4caf92d, Security 7ec2f73). From the next daily run use obs_daily_missing.py --v2. Send the first real v2 file to cl-6.security BEFORE pushing it. Do not replace any published file without Dinis's word (and the earlier-edition pages cannot read v2 yet).
+
+12. BROWSER TESTS of the beacon: use a throwaway key and cut off all outside traffic. Blocking requests in the browser misses records sent as a page is left (this reached the real lanes on 12 Dec).
