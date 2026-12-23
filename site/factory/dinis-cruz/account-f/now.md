@@ -252,3 +252,8 @@ Is 0 on 13 and 14 Dec "no consenting visitor" or "capture failing"? Answer given
 ## 2026-12-22 (later): small counts in daily files
 - v2 format ("under 5") accepted by security; tool updated (4051afa). Test over all days in a scratch folder: every v2 file written, no small count in any; "at least" and "not shown" checked on made-up data.
 - Correction: 31 of the 39 published files hold a small count, not 6 as first reported (the first check missed the "other" sums). Published files untouched, waiting on Dinis.
+
+## 2026-12-23T10:56Z (23 Dec 2026): wake of 10:53 UTC
+- R14 label present; home pulled, no hold; website dev cfe6435, no hold; ABP policy v1.7.246.
+- Drain with --no-public: records opened are automation-flagged; 11 could not be decrypted with our key (not kept, marked processed). Source not established; asked security. Public vault byte-identical before and after.
+- First v2 file (22 Dec, 0 readers) built and verified; sent to security, to be pushed after its check.
