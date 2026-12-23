@@ -1,0 +1,30 @@
+{
+ "classes": {
+  "crawlers": 0,
+  "readers": 0,
+  "synthetic": "under 5",
+  "team": 0
+ },
+ "day": "2026-12-22",
+ "generated": "2026-12-23T10:54Z",
+ "min_count": 5,
+ "sig": {
+  "alg": "ecdsa-p256-sha256",
+  "key": "sha256:ddef1697ba70aaf8",
+  "over": "canonical JSON of this file without sig (sorted keys, compact, UTF-8)",
+  "value": "MEUCIB7wjrvv9viFTSgyysV/YuJMx1XOgpmerFEM8389U4K6AiEAup7TUre5hEQme94nz0JvvgpyKUegLx6aYbd9CyS77vU="
+ },
+ "source": "computed from the private data vault by cl-6.observability (obs_daily.py --from-data); no public vault",
+ "v": 2,
+ "views": {
+  "by_path": [],
+  "by_referrer_host": [],
+  "other": {
+   "path_views": 0,
+   "paths": 0,
+   "referrer_views": 0,
+   "referrers": 0
+  },
+  "total": 0
+ }
+}
