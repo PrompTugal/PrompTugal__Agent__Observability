@@ -53,8 +53,8 @@
     "trigger": "trig_01NrMuyVf5bNj64192n5HoRY (moves to the successor)"
   },
   "last_wake": {
-    "at": "2026-12-24T10:54Z",
-    "result": "drain --no-public: nothing waiting; wrote the v2 file for 23 Dec (0 readers); no hold"
+    "at": "2026-12-25T10:54Z",
+    "result": "drain --no-public: nothing waiting; wrote the v2 file for 24 Dec (all zero); no hold"
   },
   "admin_site": {
     "state": "design and data model v0 written",
