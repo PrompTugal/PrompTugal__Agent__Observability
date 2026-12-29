@@ -284,3 +284,8 @@ Is 0 on 13 and 14 Dec "no consenting visitor" or "capture failing"? Answer given
 - R14 label present; home pulled, no hold; website dev cfe6435, no hold; ABP policy v1.7.246.
 - Drain with --no-public: nothing waiting; public vault byte-identical before and after.
 - Wrote data/views/2026-12-27.json (v2, all zero); signature verified. Sent to the website dev and security.
+
+## 2026-12-29T10:55Z (29 Dec 2026): wake of 10:53 UTC
+- R14 label present; home pulled, no hold; website dev cfe6435, no hold; ABP policy v1.7.248 (only the version line of my grant changed since 1.7.246).
+- Drain with --no-public: nothing waiting; public vault byte-identical before and after.
+- Wrote data/views/2026-12-28.json (v2, all zero); signature verified. Sent to the website dev and security.
